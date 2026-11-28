@@ -22,6 +22,58 @@ under **Deprecated** in the minor that first warns of it, and cited where it
 changes; each Upgrading item says whether it adds, fixes or changes what was
 deprecated ([the release train](docs/maintainers/release-train.md)).
 
+## 0.36.2 — 2026-11-28
+
+**A choice may stop offering an option and still keep it where it is the
+answer.** A channel a server no longer offers, a plan no longer sold: until
+now an app had two ways, and both were wrong. It could take the option out of
+the page, and a record that held it was told "Messenger: no longer offered",
+lost it at the next change of what its list follows, and was refused on save
+("Must be one of: E-mail, WhatsApp"). Or it could keep the option, and every
+new record was offered it. Now an option says `hidden: true` (page format 0.14,
+which only adds it). It is offered nowhere a person picks — no dropdown,
+Fieldia's own list, search, radio, checkbox or tag lists it or finds it by its
+words, nor `form.offered` — unless the answer holds it. A record that holds it
+keeps it, shown as the answer by its words, with nothing said of it: never
+taken out by another change, never refused on save. Once another option is
+picked it is not offered back. A page that says no `hidden` reads, draws,
+checks and is stamped as in 0.36.1.
+
+**New:**
+
+- **`options[].hidden`**, on a page's own choice and on a table line's (format
+  0.14). A page with one is stamped 0.14 by `stampPage` and the designer's
+  publish, which a 0.36.1 viewer refuses with "this page is in format 0.14,
+  newer than this Fieldia reads (0.13): update Fieldia to show it", never
+  drawing it with the option offered. `upgradePage` brings a 0.13 page to 0.14
+  as it is.
+- An option of the app's list may say `hidden` too: `DataSource.options`
+  answers `ListOption`, an `Option` that may be hidden, kept where the answer
+  holds it as the list is asked again.
+- `form.offered(field)` leaves hidden options out but for the answer's, still
+  marked `hidden`; `form.offersChange(field)` is true for a choice with one, so
+  every widget draws it as its options change. A dropdown draws the held one
+  out of its list and out of reach (`hidden`, `disabled`); Fieldia's own list
+  draws no row for it, its button showing the answer; a search and tags never
+  find it by its words.
+- `validatePage` refuses a choice whose first value is a hidden option, and a
+  viewer's whole check says it (`fields.channel.default: "messenger" is an
+  option no longer offered (hidden): a new answer would start on it…`); a
+  problem's list of choices leaves hidden ones out ("Must be one of: E-mail,
+  WhatsApp").
+- The designer keeps an option's `hidden` through every edit of the options —
+  their words, one added or taken away, their order — and its canvas draws the
+  choice as the form does.
+- `isHidden`, `hidesOptions` and `withoutHidden`, from `@fieldia/core`, for an
+  app's own widget.
+
+**Size:** `fieldia.js` 588.5 KB, 197.4 gzipped (0.36.1: 588.2, 197.3): the
+options a choice offers less its hidden ones but for the answer's, its
+problem's list without them, and a dropdown's held one out of its list +0.34
+KB, +0.12 gzipped. The check part +0.42 (the format's `hidden` and its first
+value refused), the choice part +0.15 (Fieldia's own list, a search and tags),
+the options part +0.05 and the lines part +0.03.
+
 ## 0.36.1 — 2026-10-28
 
 **A page or a record the app cannot give no longer fails unhandled.** A link's
