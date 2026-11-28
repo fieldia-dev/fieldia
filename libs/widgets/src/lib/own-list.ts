@@ -1,3 +1,4 @@
+import { isHidden } from '@fieldia/core';
 import { describeState, maker, setAttr, setText, wordsFor } from './kind-parts';
 import { pickRow, scrollToRow, typeAhead, typedKey } from './pick-list';
 import { popup } from './popup';
@@ -27,7 +28,9 @@ import type { WidgetFactory } from './widgets';
 export const ownListWidget: WidgetFactory = ({ form, name, field, node, id, document, labels, locale }) => {
   installChoiceStyles(document);
   const make = maker(document);
-  const choices = shownOptions(field.type === 'selection' ? field.options : [], form, name, node);
+  const given = shownOptions(field.type === 'selection' ? field.options : [], form, name, node);
+  // The rows: every option offered. One no longer offered (`hidden`) is never a row: the answer it is shows its words.
+  const choices = given.filter((option) => !isHidden(option));
   const seats = seatMarks(document, form, name, wordsFor(labels, locale), choices.map((option) => option.value));
   const listId = `${id}-list`;
   const wordsId = `${id}-words`;
@@ -105,7 +108,7 @@ export const ownListWidget: WidgetFactory = ({ form, name, field, node, id, docu
       }
       return;
     }
-    if ((event.key === 'Delete' || event.key === 'Backspace') && !required && current() >= 0) {
+    if ((event.key === 'Delete' || event.key === 'Backspace') && !required && given.some((option) => option.value === form.getState().values[name])) {
       event.preventDefault();
       form.setValue(name, null);
       return;
@@ -147,11 +150,14 @@ export const ownListWidget: WidgetFactory = ({ form, name, field, node, id, docu
     destroy: () => close(false),
     update(state) {
       const at = choices.findIndex((option) => option.value === state.value);
+      // The answer, a row's or one no longer offered that the record holds.
+      const held = at < 0 ? given.find((option) => option.value === state.value) : choices[at];
       required = state.required;
-      setText(words, at < 0 ? '' : choices[at].label);
-      if (mark.dataset['at'] !== String(at)) {
-        mark.dataset['at'] = String(at);
-        const shown = at < 0 ? null : optionMark(make, choices[at]);
+      setText(words, held ? held.label : '');
+      const markAt = held ? String(given.indexOf(held)) : '-1';
+      if (mark.dataset['at'] !== markAt) {
+        mark.dataset['at'] = markAt;
+        const shown = held ? optionMark(make, held) : null;
         mark.replaceChildren(...(shown ? [shown] : []));
         mark.hidden = !shown;
       }

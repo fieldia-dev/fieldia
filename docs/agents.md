@@ -217,6 +217,16 @@ too, under "What is wrong", where the app passes `development: true`. In React, 
 take it down as its whole check ran, for its other three mistakes (`onError` hears `stage: "check"`), nothing sent
 through it meanwhile; 0.36 left such a page drawn and said them.
 
+## An option no longer offered
+
+A choice that must stop offering an option its saved answers still hold — a channel a server no longer offers —
+keeps the option and marks it hidden: `{ "value": "messenger", "label": "Messenger", "hidden": true }`. It is offered
+nowhere a person picks, yet a record that holds it keeps it, shown by its words, never taken out and never refused.
+Never delete such an option: a record holding it would be told it is no longer offered, and refused on save. A page
+with one is stamped `"0.14"` (Fieldia 0.37); one that still says `"0.13"` is refused as stamped older than a
+setting it uses. Never make it the choice's first value: the checks refuse
+`fields.channel.default: "messenger" is an option no longer offered (hidden): a new answer would start on it. Start on one offered ("email"), or leave the first value out`.
+
 ## Where to read more
 
 - The page format, every setting with an example: [fieldia.dev/pages](https://fieldia.dev/pages/).

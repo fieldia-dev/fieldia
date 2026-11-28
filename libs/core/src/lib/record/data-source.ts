@@ -8,6 +8,13 @@ import type { DateInterval } from './periods';
 import type { Facet } from './search';
 
 /**
+ * A choice of one of the app's lists (`DataSource.options`): an option as a page writes one, and — as a page's own
+ * selection may say — `hidden`: never offered, yet kept and shown by its words where the answer holds it (a channel a
+ * server no longer offers, which saved records still name).
+ */
+export type ListOption = Option & { readonly hidden?: boolean };
+
+/**
  * How Fieldia reaches data. Fieldia knows no backend: an app implements this
  * interface for its own (a Flectra adapter, a REST client, a survey store),
  * and every method is optional so a page uses only what it needs.
@@ -55,8 +62,11 @@ export interface DataSource {
   saveView?(request: SaveViewRequest): Promise<SavedView>;
   /** Delete one of the person's own views. Without it, the menu deletes none. */
   deleteView?(request: DeleteViewRequest): Promise<void>;
-  /** The choices of one of the app's lists, for a selection with `optionsFrom` — a page's field, or a table's line by its values. */
-  options?(request: OptionsRequest): Promise<Option[]>;
+  /**
+   * The choices of one of the app's lists, for a selection with `optionsFrom` — a page's field, or a table's line by its
+   * values. One marked `hidden` is offered only where the answer already holds it, as a page's own hidden option is.
+   */
+  options?(request: OptionsRequest): Promise<ListOption[]>;
   /** The definitions of a properties field with `definitionsFrom`: those the linked record keeps. */
   definitions?(request: OptionsRequest): Promise<PropertyDefinition[]>;
   /** Keep a properties field's definitions, a property added in place among them, on the record they come from. */

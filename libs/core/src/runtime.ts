@@ -6,7 +6,7 @@
 export type { JsonValue } from './lib/format/json';
 export { FIELD_NAME, FIELD_TYPES, type FieldType } from './lib/format/names';
 export type { Field, Fields, LineField, LinkedField, LineKinds, Option, SelectionOption, OptionsFrom, OptionsFromList, OptionsFromField, DefinitionsFrom, PropertyDefinition, FilterCondition, FilterItem, SetWhen, MoneyLook, Period } from './lib/format/field';
-export { changesOptions, choiceOptions, hasOptionRules, optionRulesPart, optionsField, optionsList, withCarriedOptions, type OptionRulesPart } from './lib/format/choice-options';
+export { changesOptions, choiceOptions, hasOptionRules, hidesOptions, isHidden, optionRulesPart, optionsField, optionsList, withCarriedOptions, withoutHidden, type OptionRulesPart } from './lib/format/choice-options';
 export type { Shrink } from './lib/format/field';
 export type {
   Modifier,
@@ -296,6 +296,7 @@ export type {
   TemplatesRequest,
   TemplateRequest,
   SaveTemplateRequest,
+  ListOption,
 } from './lib/record/data-source';
 export { saveRefused, saveProblemOf, ConflictError, loadedRecord, loadedRecordOf, newRecordSave } from './lib/record/data-source';
 // What Fieldia keeps in the browser, a person's: let go at sign-out (`drafts.clear()`, `outbox.clear()`).

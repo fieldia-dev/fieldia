@@ -1688,7 +1688,12 @@ if (/\\u06[2-4][0-9a-f]/i.test(code)) throw new Error('the script bundle carries
 // said once under its box, the field's error that would say it again out of sight while the box's own words say it
 // (input-rules.ts `ownWords`, which a box's own note uses too: a place's, a JSON editor's): 563,814 measured before,
 // 564,455 after (+641), to 551.3.
-const BUDGET_KB = 551.3;
+// 0.37 (fold-037: hidden-choices merged in, set once from the merged build): a choice's option no longer offered, kept
+// where it is the answer (`options[].hidden`) — the options it offers less those hidden but for the answer's, a choice
+// with one drawn as its options change, its problem's list without them (choice-options.ts, form.ts, check.ts), and a
+// dropdown's held one out of its list and out of reach (widgets.ts): 564,455 measured before, 564,799 after (+344), to
+// 551.6.
+const BUDGET_KB = 551.6;
 if (statSync(OUT).size > BUDGET_KB * 1024) throw new Error(`the script bundle is ${Math.round(statSync(OUT).size / 1024)} KB, over its ${BUDGET_KB} KB budget`);
 // What a visitor downloads: the bundle gzipped, as servers send it. 76 at 0.9; the choices' details add
 // 2.3 and several files with their viewer 3.9, to 82.3; the inputs' details (web, phone, email and time
@@ -2095,7 +2100,9 @@ if (statSync(OUT).size > BUDGET_KB * 1024) throw new Error(`the script bundle is
 // form's +72), to 186.2: under the owner's 200.
 // 0.37 (p37-one-sentence), listed with the raw budget above: 186.12 → 186.39 (+0.27: 190,587 → 190,866 B), to 186.4:
 // under the owner's 200.
-const GZIP_BUDGET_KB = 186.4;
+// 0.37 (fold-037, hidden-choices merged in), listed with the raw budget above: 186.39 → 186.53 (+0.14: 190,866 →
+// 191,009 B), to 186.6: under the owner's 200.
+const GZIP_BUDGET_KB = 186.6;
 const gzipped = gzipSync(code, { level: 9 }).length;
 if (gzipped > GZIP_BUDGET_KB * 1024) throw new Error(`the script bundle is ${Math.round(gzipped / 1024)} KB gzipped, over its ${GZIP_BUDGET_KB} KB budget`);
 if (Fieldia.VERSION !== version) throw new Error(`the script bundle says version ${Fieldia.VERSION}, the viewer is ${version}`);
@@ -3396,7 +3403,13 @@ console.log(`language add-ons: ${sizes.join('; ')}`);
 // account and a tax amount), to 32.9; files 52,472 and 19,541 → 52,677 and 19,638 (a signature its signing could not
 // come for), to 51.5 and 19.2; lines 49,472 and 17,075 → 49,524 and 17,090 (a card's box described by its error), inside
 // 48.4 and 16.7.
-const PART_BUDGET_KB = { acts: [34.3, 12.5], html: [6.5, 2.8], sheet: [11.4, 4.3], head: [42.5, 13.0], text: [73.2, 24.8], path: [22.5, 8.3], choice: [12.1, 4.8], filters: [23.4, 8.1], date: [24.1, 9.4], months: [13.8, 5.7], typed: [14.3, 6.0], list: [160.2, 52.4], cards: [12.6, 3.8], columns: [18.7, 6.8], import: [39.0, 15.4], editable: [35.3, 12.8], views: [5.6, 2.5], rows: [19.8, 7.5], themes: [13.2, 4.0], quiet: [8.3, 2.1], lines: [48.4, 16.7], business: [32.9, 12.0], files: [51.5, 19.2], evidence: [9.3, 4.2], photos: [31.5, 11.7], record: [13.5, 5.5], codes: [11.4, 5.6], pins: [9.7, 4.1], survey: [36.7, 12.6], phone: [45.3, 19.3], slots: [15.5, 6.0], schedule: [20.8, 8.1], relations: [21.2, 8.1], duplicates: [15.6, 6.4], answers: [4.5, 2.2], limits: [10.9, 4.8], approvals: [20.3, 7.0], templates: [6.7, 3.0], live: [4.7, 2.3], undo: [7.0, 3.2], print: [16.6, 5.3], memory: [26.2, 9.5], functions: [4.8, 2.1], options: [4.5, 2.1], mapchecks: [6.7, 2.5], languages: [10.3, 4.4], assist: [36.5, 12.4], scan: [20.7, 8.6], decode: [153.8, 39.0], surveyflow: [34.5, 12.4], prefill: [4.2, 2.0], verify: [11.4, 4.8], pay: [7.9, 3.5], element: [5.8, 2.6], outbox: [11.3, 4.8], loading: [9.3, 3.1], check: [65.3, 17.3] };
+// 0.37 (fold-037, hidden-choices merged in), each measured before and after on the merged build: check 66,713 and
+// 17,635 B → 67,128 and 17,757 (the format's `hidden`, a first value refused that would start on one), to 65.6 and
+// 17.4; choice 12,321 and 4,895 → 12,470 and 4,952 (Fieldia's own list draws no row for one, a search and tags find
+// none), to 12.2 and 4.9; lines 49,524 and 17,090 → 49,556 and 17,104 (a line's choice with one drawn as its options
+// change), inside 48.4, to 16.8; options 4,547 and 2,100 → 4,602 and 2,126 (one offered only where the answer holds
+// it), inside 4.5 and 2.1.
+const PART_BUDGET_KB = { acts: [34.3, 12.5], html: [6.5, 2.8], sheet: [11.4, 4.3], head: [42.5, 13.0], text: [73.2, 24.8], path: [22.5, 8.3], choice: [12.2, 4.9], filters: [23.4, 8.1], date: [24.1, 9.4], months: [13.8, 5.7], typed: [14.3, 6.0], list: [160.2, 52.4], cards: [12.6, 3.8], columns: [18.7, 6.8], import: [39.0, 15.4], editable: [35.3, 12.8], views: [5.6, 2.5], rows: [19.8, 7.5], themes: [13.2, 4.0], quiet: [8.3, 2.1], lines: [48.4, 16.8], business: [32.9, 12.0], files: [51.5, 19.2], evidence: [9.3, 4.2], photos: [31.5, 11.7], record: [13.5, 5.5], codes: [11.4, 5.6], pins: [9.7, 4.1], survey: [36.7, 12.6], phone: [45.3, 19.3], slots: [15.5, 6.0], schedule: [20.8, 8.1], relations: [21.2, 8.1], duplicates: [15.6, 6.4], answers: [4.5, 2.2], limits: [10.9, 4.8], approvals: [20.3, 7.0], templates: [6.7, 3.0], live: [4.7, 2.3], undo: [7.0, 3.2], print: [16.6, 5.3], memory: [26.2, 9.5], functions: [4.8, 2.1], options: [4.5, 2.1], mapchecks: [6.7, 2.5], languages: [10.3, 4.4], assist: [36.5, 12.4], scan: [20.7, 8.6], decode: [153.8, 39.0], surveyflow: [34.5, 12.4], prefill: [4.2, 2.0], verify: [11.4, 4.8], pay: [7.9, 3.5], element: [5.8, 2.6], outbox: [11.3, 4.8], loading: [9.3, 3.1], check: [65.6, 17.4] };
 // What each part gives, by the names the packages draw from.
 const PART_GIVES = {
   acts: ['createRunner', 'reloadTheirs', 'keepMine', 'putBack', 'openFormDialog', 'openFormPanel', 'openSearchDialog', 'openPage', 'linkDialogs', 'askBox', 'conflictBanners'],

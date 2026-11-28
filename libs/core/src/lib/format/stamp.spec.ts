@@ -84,7 +84,23 @@ describe('a page stamped with the lowest format it needs', () => {
     expect(stampProblem({ ...grouped, fieldia: '0.13' }, needOf(upgradePage(grouped)))).toMatchObject({ path: 'layout.filters[0].group' });
   });
 
-  it('a page saying 0.13 that uses `copy` or a filter’s `group` is under-stamped: refused by validatePage and by the whole check every viewer runs once the page is drawn, at that setting — and passed stamped 0.14 (0.37)', () => {
+  it('a choice with an option no longer offered (`hidden`) is stamped 0.14, which the 0.36 viewer refuses with its words — and one with none stays as 0.36 read it', () => {
+    const send = page({ channel: { type: 'selection', label: 'How to send it', options: [{ value: 'email', label: 'E-mail' }, { value: 'messenger', label: 'Messenger' }] } });
+    expect(lowestFormat(send)).toBe('0.1');
+    expect(read036(stampPage(send))).toBeNull();
+    const fields = send.fields as unknown as Record<string, { options: Record<string, unknown>[] }>;
+    fields['channel'].options[1]['hidden'] = true;
+    expect(lowestFormat(send)).toBe('0.14');
+    expect(read036(stampPage(send))).toBe('this page is in format 0.14, newer than this Fieldia reads (0.13): update Fieldia to show it');
+    // Said false, as an option is offered anyway: the same key, the same format.
+    fields['channel'].options[1]['hidden'] = false;
+    expect(lowestFormat(send)).toBe('0.14');
+    // Said 0.13, it is under-stamped: refused from 0.37 (format.under-stamped), as the next test shows.
+    fields['channel'].options[1]['hidden'] = true;
+    expect(stampProblem({ ...send, fieldia: '0.13' }, needOf(upgradePage(send)))).toMatchObject({ path: 'fields.channel.options[1].hidden' });
+  });
+
+  it('a page saying 0.13 that uses `copy`, a filter’s `group` or an option’s `hidden` is under-stamped: refused by validatePage and by the whole check every viewer runs once the page is drawn, at that setting — and passed stamped 0.14 (0.37)', () => {
     const SAID = Symbol.for('fieldia.deprecations.said');
     delete (globalThis as { [SAID]?: Set<string> })[SAID];
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
@@ -97,10 +113,12 @@ describe('a page stamped with the lowest format it needs', () => {
       { id: 'draft', label: 'Draft', filter: [{ field: 'state', op: '=', value: 'draft' }] },
     ];
     const list = { fieldia: FORMAT_VERSION, id: 'bills', data: { kind: 'record', model: 'account.move' }, fields: { state: { type: 'selection', label: 'Status', options } }, layout: { type: 'list', id: 'l', columns: ['state'], filters } } as unknown as Page;
+    const send = page({ channel: { type: 'selection', label: 'How to send it', options: [{ value: 'email', label: 'E-mail' }, { value: 'messenger', label: 'Messenger', hidden: true }] } });
     for (const [given, path] of [
       [bill, 'fields.state.copy'],
       [lines, 'fields.items.fields.lot.copy'],
       [list, 'layout.filters[0].group'],
+      [send, 'fields.channel.options[1].hidden'],
     ] as const) {
       const said013 = { ...given, fieldia: '0.13' };
       const refused = { ok: false, issues: [{ path, message: words }] };

@@ -1,4 +1,5 @@
 import type { Field, LineField, PropertyDefinition } from '../format/field';
+import { isHidden } from '../format/choice-options';
 import { fieldPattern, PATTERN_MOST } from '../format/pattern';
 import { fillNamed } from '../format/words';
 import { checkDay } from './limits';
@@ -88,8 +89,9 @@ export function checkValue(
     case 'selection': {
       // The app's list, not loaded: nothing to say a choice is not one of it.
       if (field.optionsFrom) return undefined;
+      // A hidden option is a right answer where it is held: never offered, so never listed as one to choose.
       const allowed = new Set(field.options.map((o) => o.value));
-      const listing = say(field.other ? 'choiceOrOther' : 'choice', { options: field.options.map((o) => o.label).join(', ') });
+      const listing = say(field.other ? 'choiceOrOther' : 'choice', { options: field.options.filter((o) => !isHidden(o)).map((o) => o.label).join(', ') });
       // An answer of one's own, where there is an "Other": words, never blank.
       const own = (v: unknown) => (field.other === true || field.ownAnswers === true) && typeof v === 'string' && v.trim() !== '' && !allowed.has(v);
       if (field.multiple) {

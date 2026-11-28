@@ -323,8 +323,8 @@ describe('a page from 0.33 (format 0.12)', () => {
 
 describe('a page from 0.34, 0.35 or 0.36 (format 0.13)', () => {
   it('is read as it is, 0.14 having only added: its version moved on, its own objects kept, and it does what it did', () => {
-    const fields = { name: { type: 'char', label: 'Name' }, state: { type: 'selection', label: 'Status', default: 'draft', options: [{ value: 'draft', label: 'Draft' }, { value: 'posted', label: 'Posted' }] }, pin: { type: 'char', label: 'PIN', secret: true } };
-    const layout = { type: 'list', id: 'l', columns: ['name', 'state'], filters: [{ id: 'draft', label: 'Draft', filter: [{ field: 'state', op: '=', value: 'draft' }] }, { id: 'posted', label: 'Posted', filter: [{ field: 'state', op: '=', value: 'posted' }] }] };
+    const fields = { name: { type: 'char', label: 'Name' }, state: { type: 'selection', label: 'Status', default: 'draft', options: [{ value: 'draft', label: 'Draft' }, { value: 'posted', label: 'Posted' }] }, channel: { type: 'selection', label: 'How to send it', options: [{ value: 'email', label: 'E-mail' }, { value: 'sms', label: 'Text message' }] }, pin: { type: 'char', label: 'PIN', secret: true } };
+    const layout = { type: 'list', id: 'l', columns: ['name', 'state', 'channel'], filters: [{ id: 'draft', label: 'Draft', filter: [{ field: 'state', op: '=', value: 'draft' }] }, { id: 'posted', label: 'Posted', filter: [{ field: 'state', op: '=', value: 'posted' }] }] };
     const given = { fieldia: '0.13', id: 'kept', data: { kind: 'record', model: 'm' }, fields, layout };
     expect(compareFormats('0.13', FORMAT_VERSION)).toBeLessThan(0);
     expect(formatProblem('0.13')).toBe('this page is in format 0.13: upgradePage(page) brings it to 0.14');
@@ -335,8 +335,9 @@ describe('a page from 0.34, 0.35 or 0.36 (format 0.13)', () => {
     expect(read.layout).toBe(layout);
     expect(checkPage(given)).toMatchObject({ ok: true });
     expect(validatePage(given)).toMatchObject({ ok: true });
-    // What 0.14 added: a field a copy does not keep, and filters in groups.
-    const now = { ...given, fieldia: FORMAT_VERSION, fields: { ...fields, state: { ...fields.state, copy: false } }, layout: { ...layout, filters: layout.filters.map((filter) => ({ ...filter, group: 'state' })) } };
+    // What 0.14 added: a field a copy does not keep, filters in groups, and an option no longer offered, kept where it
+    // is the answer.
+    const now = { ...given, fieldia: FORMAT_VERSION, fields: { ...fields, state: { ...fields.state, copy: false }, channel: { ...fields.channel, options: [fields.channel.options[0], { ...fields.channel.options[1], hidden: true }] } }, layout: { ...layout, filters: layout.filters.map((filter) => ({ ...filter, group: 'state' })) } };
     expect(checkPage(now)).toMatchObject({ ok: true });
     expect(validatePage(now)).toMatchObject({ ok: true });
   });

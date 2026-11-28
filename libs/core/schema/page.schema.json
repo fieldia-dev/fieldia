@@ -2507,6 +2507,10 @@
         "invisible": {
           "$ref": "#/$defs/Modifier",
           "description": "Hidden while this holds (`true`, or a condition on the record's values; on a line, the line's and `parent.`)."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Never offered — in no list, radio group, search or typed pick — yet kept where the answer holds it: shown by its words as the answer, never taken out, never refused, never said to be no longer offered. Once another option is picked, it is not offered back."
         }
       },
       "required": [

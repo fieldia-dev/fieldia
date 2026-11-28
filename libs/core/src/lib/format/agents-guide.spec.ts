@@ -134,4 +134,23 @@ describe('docs/agents.md says what the checks say', () => {
     expect(stampPage(JSON.parse(fixed)).fieldia).toBe('0.3');
     expect(example).toContain('`stampPage` stamps the page `"0.3"`');
   });
+
+  it('an option no longer offered: as the guide writes it, stamped 0.14, its first value refused in the words it quotes', () => {
+    const section = GUIDE.split('## An option no longer offered')[1].split('\n## ')[0];
+    const option = '{ "value": "messenger", "label": "Messenger", "hidden": true }';
+    expect(section).toContain(`\`${option}\``);
+    const send = (more: Record<string, unknown> = {}) => ({ ...base(), fieldia: '0.14', fields: { ...base().fields, channel: { type: 'selection', label: 'How to send it', options: [{ value: 'email', label: 'E-mail' }, JSON.parse(option)], ...more } } });
+    expect(validatePage(send())).toMatchObject({ ok: true });
+    expect(wholeCheck(send()).ok).toBe(true);
+    expect(stampPage(send()).fieldia).toBe('0.14');
+    expect(section).toContain('stamped `"0.14"`');
+    // Said 0.13, refused at the option, as the guide says: stamped older than a setting it uses (0.37).
+    for (const check of [validatePage, wholeCheck]) expect(check({ ...send(), fieldia: '0.13' })).toMatchObject({ ok: false, issues: [{ path: 'fields.channel.options[1].hidden' }] });
+    const refused = validatePage(send({ default: 'messenger' }));
+    const words = refused.ok ? [] : refused.issues.map((issue) => `${issue.path}: ${issue.message}`);
+    expect(words).toHaveLength(1);
+    expect(section).toContain(`\`${words[0]}\``);
+    expect(wholeCheck(send({ default: 'messenger' })).ok).toBe(false);
+  });
 });
+

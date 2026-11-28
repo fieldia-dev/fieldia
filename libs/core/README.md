@@ -346,6 +346,28 @@ as it was opened stays chosen, and the choice says it is no longer offered. The
 page's checks read each option's condition and refuse a choice carried from itself,
 from a field that is no choice, or round a circle.
 
+An option may also be no longer offered at all, yet a right answer where it is
+held: a channel a server has stopped offering, a plan no longer sold, which saved
+records still name. Mark it `hidden` (format 0.14):
+
+```json
+"channel": { "type": "selection", "label": "How to send it", "options": [
+  { "value": "email",     "label": "E-mail" },
+  { "value": "messenger", "label": "Messenger", "hidden": true }
+] }
+```
+
+It is offered nowhere — `form.offered("channel")` leaves it out, and no dropdown,
+Fieldia's own list, search, radio, checkbox or tag lists it or finds it by its words —
+unless the answer holds it. There it is kept: offered as that answer, still marked
+`hidden` (a dropdown draws it out of its list and out of reach, Fieldia's own list
+and a search show it as the answer only), never taken out by a change of other
+answers, never refused on save, and never said to be no longer offered. Once
+another option is picked, it is not offered back. An option of the app's list may
+say `hidden` too (`ListOption`, from `options()` of the data source), and a table
+line's, on the line that holds it. A choice's `default` is never a hidden option:
+the checks refuse it, as a new answer would start on it.
+
 A table line's choice takes conditions on its options too, read on the line's own
 values and the record it is on (`parent.`): a room's "Garden room" only on the
 ground floor, a "Pool house" only for a villa. `form.offered("rooms.k1.use")` gives

@@ -276,6 +276,7 @@
   "/$defs/SelectionOption/properties/caption": "0.10",
   "/$defs/SelectionOption/properties/color": "0.10",
   "/$defs/SelectionOption/properties/correct": "0.10",
+  "/$defs/SelectionOption/properties/hidden": "0.14",
   "/$defs/SelectionOption/properties/icon": "0.10",
   "/$defs/SelectionOption/properties/invisible": "0.6",
   "/$defs/SelectionOption/properties/seats": "0.6",

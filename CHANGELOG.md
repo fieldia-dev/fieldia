@@ -42,9 +42,10 @@ nothing it is drawn from is still on its way; a chunk of its own in an app's
 bundle, asked for as the page is mounted, or once the parts it waits for came.
 Where it cannot come, the page stays drawn, that is said, and its held writes go
 on — an availability failure takes no form down. Page format 0.14 adds two keys
-from Odoo: a field a copy of the record does not keep (`"copy": false`), and a
-list's named filters in groups (`"group"`). A page is stamped 0.14 only where it
-uses one; every 0.13 page reads as it did.
+from Odoo — a field a copy of the record does not keep (`"copy": false`), and a
+list's named filters in groups (`"group"`) — and a choice's option no longer
+offered, kept where it is the answer (`"hidden": true`). A page is stamped 0.14
+only where it uses one; every 0.13 page reads as it did.
 
 **The one-tag script is 13.4 KB lighter, and no page draws later for it.** What
 no page draws from comes in a part of its own, asked for right after a page's
@@ -68,6 +69,21 @@ one the app fetched, a record, a record sheet with and without its part tags, a
 list, a page that runs steps as it opens, a sheet that waits for nothing else —
 is drawn as soon as without these parts or up to 91 ms sooner, and in use 27 to
 120 ms sooner.
+
+**A choice may stop offering an option and still keep it where it is the
+answer.** A channel a server no longer offers, a plan no longer sold: until
+now an app had two ways, and both were wrong. It could take the option out of
+the page, and a record that held it was told "Messenger: no longer offered",
+lost it at the next change of what its list follows, and was refused on save
+("Must be one of: E-mail, WhatsApp"). Or it could keep the option, and every
+new record was offered it. Now an option says `"hidden": true` (format 0.14).
+It is offered nowhere a person picks — no dropdown, Fieldia's own list, search,
+radio, checkbox or tag lists it or finds it by its words, nor `form.offered` —
+unless the answer holds it. A record that holds it keeps it, shown as the
+answer by its words, with nothing said of it: never taken out by another
+change, never refused on save. Once another option is picked it is not offered
+back. A page that says no `hidden` reads, draws, checks and is stamped as
+before.
 
 **New:**
 
@@ -107,7 +123,29 @@ is drawn as soon as without these parts or up to 91 ms sooner, and in use 27 to
   Group By and search fields, and what it leaves out, said — a domain read at
   run time, a `!`, an operator Fieldia lacks, a `date=` filter, an invisible
   one. `filterGroups(ids, list)` in `@fieldia/core` too.
-- Page format **0.14**: both keys, only added (no upgrade step). A page is
+- **An option no longer offered**: `options[].hidden`, on a page's own choice
+  and on a table line's. A page with one is stamped 0.14 by `stampPage` and the
+  designer's publish, which a Fieldia before 0.37 refuses with "this page is in
+  format 0.14, newer than this Fieldia reads (0.13): update Fieldia to show it",
+  never drawing it with the option offered. An option of the app's list may say
+  `hidden` too: `DataSource.options` answers `ListOption`, an `Option` that may
+  be hidden, kept where the answer holds it as the list is asked again. The
+  designer keeps an option's `hidden` through every edit of the options — their
+  words, one added or taken away, their order — and its canvas draws the choice
+  as the form does.
+- `form.offered(field)` leaves hidden options out but for the answer's, still
+  marked `hidden`; `form.offersChange(field)` is true for a choice with one, so
+  every widget draws it as its options change. A dropdown draws the held one
+  out of its list and out of reach (`hidden`, `disabled`); Fieldia's own list
+  draws no row for it, its button showing the answer; a search and tags never
+  find it by its words. `isHidden`, `hidesOptions` and `withoutHidden`, from
+  `@fieldia/core`, for an app's own widget.
+- `validatePage` refuses a choice whose first value is a hidden option, and so
+  does every viewer's whole check (`fields.channel.default: "messenger" is an
+  option no longer offered (hidden): a new answer would start on it…`); a
+  problem's list of choices leaves hidden ones out ("Must be one of: E-mail,
+  WhatsApp").
+- Page format **0.14**: the three keys, only added (no upgrade step). A page is
   stamped 0.14 only where it uses one; a 0.13 page is read as it is.
 - A deprecation its minor has changed is marked `changed: true` in
   `DEPRECATIONS`: said no more, kept for the citation (`tools/release-train.mjs`,
@@ -338,14 +376,19 @@ is drawn as soon as without these parts or up to 91 ms sooner, and in use 27 to
     `page.invalid`). Check pages with `validatePage` or `npx fieldia-check`
     before they are stored.
   - A page stamped older than a setting it uses is refused by `validatePage`, and
-    taken down the same way by every viewer — a page that uses `copy` or a
-    filter's `group` and says `"fieldia": "0.13"` among them: stamp it with
-    `stampPage(page)` (deprecated in 0.36: `format.under-stamped`).
+    taken down the same way by every viewer — a page that uses `copy`, a
+    filter's `group` or an option's `hidden` and says `"fieldia": "0.13"` among
+    them: stamp it with `stampPage(page)` (deprecated in 0.36:
+    `format.under-stamped`).
   - (adds) Page format 0.14: `copy` on a field, `group` on a list's named
-    filter. A page that uses either says `"fieldia": "0.14"` (`stampPage` writes
-    it), and a Fieldia before 0.37 refuses it with "this page is in format 0.14,
-    newer than this Fieldia reads (0.13)". A page that uses neither is stamped as
-    before.
+    filter, `hidden` on a choice's option. A page that uses any of them says
+    `"fieldia": "0.14"` (`stampPage` writes it), and a Fieldia before 0.37
+    refuses it with "this page is in format 0.14, newer than this Fieldia reads
+    (0.13)". A page that uses none is stamped as before.
+  - (adds) An option no longer offered stays in the page, marked
+    `"hidden": true`, where taking it out left the records that hold it refused
+    on save. A choice's first value is never a hidden option: `validatePage`
+    refuses it, and every viewer takes such a page down as its whole check runs.
   - (adds) A status bar's field is still copied unless it says `"copy": false`.
     No default changed.
 - *App code:*
@@ -399,7 +442,14 @@ is drawn as soon as without these parts or up to 91 ms sooner, and in use 27 to
     already does). The memory source applies it, and leaves " (copy)" off a name
     it does not keep.
   - New: `ViewerHandle.refused`, `askForCheck`, `Deprecation.changed`, and in
-    `@fieldia/core` `searchViewFilters` and `filterGroups` (adds).
+    `@fieldia/core` `searchViewFilters`, `filterGroups`, `isHidden`,
+    `hidesOptions`, `withoutHidden` and the type `ListOption` (adds).
+  - (adds) `form.offered(field)` leaves out a hidden option but for the one the
+    answer holds, still marked `hidden`, and `form.offersChange(field)` is true
+    for a choice with one: an app's own widget that lists a field's options
+    itself lists `form.offered(field)`, or `withoutHidden(options, value)`, so
+    it offers no hidden one. `DataSource.options` may answer options marked
+    `hidden` (`ListOption`); an app's list that marks none is read as before.
   - (adds) A press of a button with steps, the question its `confirm` asks,
     `form.run()` and `handle.run()`, `openFormDialog`, `openFormPanel` and
     `openSearchDialog`, and a link's Open wait for the acts part where it has not
@@ -480,6 +530,10 @@ is drawn as soon as without these parts or up to 91 ms sooner, and in use 27 to
   - (adds) Named filters of two groups show a chip each, and the menu has a
     `.fd-search-separator` (`role="separator"`) between groups. Lists whose
     filters name no group draw as before.
+  - (adds) A hidden option the answer holds is drawn in a dropdown as an
+    `<option>` with `hidden` and `disabled`, out of its list; Fieldia's own list
+    draws no row for it, its button showing the answer; a search and a choice's
+    tags find no hidden option by its words. A choice with none draws as before.
   - (adds) The designer's field panel has "Copied with the record" on its Data
     tab, and a list filter row has a Group box ("Filter group").
   - (adds) A unit test that presses a button with steps, answers a question or
