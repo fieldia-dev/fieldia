@@ -1,4 +1,4 @@
-import { foldForSearch, type Option } from '@fieldia/core';
+import { foldForSearch, isHidden, type Option } from '@fieldia/core';
 import { withAlone } from './choice-rules';
 import { floatUnder } from './float';
 import { quoted, refusalHint } from './input-rules';
@@ -108,7 +108,8 @@ function combo({ form, name, field, node, id, document, labels, locale }: Widget
     // The choice's own words in the box find every option, not only itself.
     const typed = single && written === labelOf(current()) ? '' : fold(written);
     const taken = new Set(chosen());
-    found = options.filter((o) => !taken.has(o.value) && fold(o.label).includes(typed));
+    // One no longer offered (`hidden`) is never found: only the answer it is shows it.
+    found = options.filter((o) => !taken.has(o.value) && !isHidden(o) && fold(o.label).includes(typed));
     // Words that match nothing, offered as an answer of one's own.
     if (own && typed && !taken.has(written) && !options.some((o) => fold(o.label) === typed)) found.push({ value: written, label: fillIn(words.createNamed, { name: written }) });
     active = -1;
@@ -139,7 +140,7 @@ function combo({ form, name, field, node, id, document, labels, locale }: Widget
   /** The option typed words name exactly, folded: one not chosen yet. */
   const named = (text: string) => {
     const taken = new Set(chosen());
-    return options.find((o) => !taken.has(o.value) && fold(o.label) === fold(text));
+    return options.find((o) => !taken.has(o.value) && !isHidden(o) && fold(o.label) === fold(text));
   };
   /** Nothing is called what was typed: said under the box — left, with the choice the field still holds. */
   const noMatch = (text: string, left = false) => {

@@ -1,4 +1,4 @@
-import { isEmpty, labelAt, lineKind, recomputeInFull, wordsVersion, type Field, type FieldNode, type FormState, type Line, type LineField, type Value, type Values } from '@fieldia/core';
+import { isEmpty, isHidden, labelAt, lineKind, recomputeInFull, wordsVersion, type Field, type FieldNode, type FormState, type Line, type LineField, type Value, type Values } from '@fieldia/core';
 import { blockOf, pasteRows, type PasteTable } from './cell-paste';
 import { dateOrderOf, dateShape } from './date-text';
 import { cellText, currencyOf, keepsWhole } from './display';
@@ -284,9 +284,10 @@ function linesTable({ form, name, field, node, id, document, labels = WIDGET_LAB
   });
   /** The columns whose options follow the line or the record (their conditions, a field's options): read for each line as it is drawn. */
   const optionColumns = columns.filter((column) => {
-    // As core's `changesOptions` has it: a condition on one of its options, or its options carried from another field.
+    // As core's `offersChange` has it: a condition on one of its options, its options carried from another field, or
+    // one no longer offered, offered only on the line that holds it (`hidden`).
     const sub = def.fields[column];
-    return sub.type === 'selection' && ((!!sub.optionsFrom && 'field' in sub.optionsFrom) || sub.options.some((option) => option.invisible !== undefined && option.invisible !== false));
+    return sub.type === 'selection' && ((!!sub.optionsFrom && 'field' in sub.optionsFrom) || sub.options.some((option) => (option.invisible !== undefined && option.invisible !== false) || isHidden(option)));
   });
   const offeredOf = (line: Line): string[] => (optionColumns.length && form.offered ? [JSON.stringify(optionColumns.map((column) => form.offered?.(`${name}.${line.key}.${column}`) ?? null))] : []);
   /** What the table was last drawn for as a whole: its state, the lines' count against its limits, its columns hidden, the record's currency. */

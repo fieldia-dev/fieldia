@@ -1,4 +1,4 @@
-import { foldForSearch, languagesOf, placesOf, placesOfCurrency, plainPart, type NumberLimits } from '@fieldia/core';
+import { foldForSearch, isHidden, languagesOf, placesOf, placesOfCurrency, plainPart, type NumberLimits } from '@fieldia/core';
 import type {
   Field,
   FieldNode,
@@ -729,7 +729,8 @@ const selectWidget: WidgetFactory = (context) => {
   const fill = (given: readonly Option[]) => {
     items.forEach((item) => item.remove());
     choices = shownOptions(given, form, name, node);
-    items = choices.map((option, i) => select.appendChild(make(document, 'option', { value: String(i) }, option.label)));
+    // One no longer offered (`hidden`), there because the answer holds it: shown as the answer, never listed to pick.
+    items = choices.map((option, i) => select.appendChild(make(document, 'option', { value: String(i), ...(isHidden(option) ? { hidden: '', disabled: '' } : {}) }, option.label)));
   };
   fill(options(field));
   select.addEventListener('change', () => form.setValue(name, select.value === '' ? null : choices[Number(select.value)].value));
