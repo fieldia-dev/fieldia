@@ -69,6 +69,13 @@ tapped; the words fit; light and dark both read.
     confirm a real mobile number by the code the phone offers from its text message (iOS: above the keyboard), and
     the payment step; then [the customer in Arabic](https://fieldia.dev/demos/plain/?page=customer&skin=underline&locale=ar&dir=rtl):
     everything right to left, typed Arabic read in its own direction.
+11. **A choice no longer offered** — [An account manager who has left](https://fieldia.dev/demos/plain/?page=account-manager&record=1&skin=underline)
+    (new in 0.37: until the candidate is on fieldia.dev, `http://<the machine's address>:4321/plain/?page=account-manager&record=1&skin=underline`
+    on the local network): Account manager shows Tarek Salem, who has left, as the customer was saved. Open it: the
+    phone's own list — iOS Safari's picker, Android Chrome's — has Mona Adel, Omar Hassan and Sara Nabil, and no Tarek
+    Salem, not even greyed out. Pick Mona Adel; open it again: Tarek Salem is not offered back. Save with the bar's
+    button and reload: Mona Adel is kept, and the list still has no Tarek Salem. Then [a new customer](https://fieldia.dev/demos/plain/?page=account-manager&record=new&skin=underline):
+    no Tarek Salem in its list either.
 
 ## The record
 

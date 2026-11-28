@@ -132,7 +132,8 @@ before.
   be hidden, kept where the answer holds it as the list is asked again. The
   designer keeps an option's `hidden` through every edit of the options — their
   words, one added or taken away, their order — and its canvas draws the choice
-  as the form does.
+  as the form does. The account manager demo shows one, and the real-device
+  checklist opens it in each phone's own list.
 - `form.offered(field)` leaves hidden options out but for the answer's, still
   marked `hidden`; `form.offersChange(field)` is true for a choice with one, so
   every widget draws it as its options change. A dropdown draws the held one
