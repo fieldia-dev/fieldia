@@ -1,0 +1,38 @@
+{
+  "fieldia": "0.14",
+  "id": "account-manager",
+  "title": "Customer",
+  "data": { "kind": "record", "model": "crm.account" },
+  "records": { "one": "customer", "other": "customers", "a": "a customer" },
+  "fields": {
+    "name": { "type": "char", "label": "Name", "required": true },
+    "manager": {
+      "type": "selection",
+      "label": "Account manager",
+      "required": true,
+      "options": [
+        { "value": "mona", "label": "Mona Adel" },
+        { "value": "omar", "label": "Omar Hassan" },
+        { "value": "sara", "label": "Sara Nabil" },
+        { "value": "tarek", "label": "Tarek Salem", "hidden": true }
+      ]
+    },
+    "city": { "type": "char", "label": "City" }
+  },
+  "layout": {
+    "type": "sheet",
+    "id": "sheet",
+    "title": { "field": "name", "placeholder": "Customer’s name" },
+    "children": [
+      {
+        "type": "section",
+        "id": "card",
+        "columns": 2,
+        "children": [
+          { "type": "field", "id": "f-manager", "field": "manager" },
+          { "type": "field", "id": "f-city", "field": "city" }
+        ]
+      }
+    ]
+  }
+}

@@ -48,7 +48,7 @@ export const AREAS = [
 const AREA_OF = {
   sales: ['order', 'orders-review', 'contract-fees', 'quick-order', 'rules', 'map-zones', 'map-heat', 'template-quote-request', 'template-product', 'real-sale-order', 'real-sale-invoice-wizard', 'real-product', 'real-sale-contract', 'test-drive', 'test-drives'],
   accounting: ['reading', 'chart-of-accounts', 'vendor-bill', 'purchase-approval', 'expense-approval', 'template-invoice', 'template-expense-claim', 'real-invoice', 'real-register-payment', 'real-expense', 'invoices'],
-  crm: ['customer', 'customers', 'loading', 'template-contact-us', 'template-support-request', 'template-customer', 'real-contact', 'real-opportunity', 'real-tender', 'contacts', 'leads-queue', 'customer-account', 'customer-card', 'deal-stages', 'customer-from-email'],
+  crm: ['customer', 'customers', 'loading', 'template-contact-us', 'template-support-request', 'template-customer', 'real-contact', 'real-opportunity', 'real-tender', 'contacts', 'leads-queue', 'customer-account', 'customer-card', 'account-manager', 'deal-stages', 'customer-from-email'],
   people: ['layout', 'template-job-application', 'template-employee-onboarding', 'template-leave-request', 'real-time-off', 'real-employee', 'staff-hours'],
   operations: ['backlog', 'activity-log', 'work-item', 'agent-tools', 'template-task', 'template-purchase-order', 'real-task', 'real-transfer', 'real-manufacturing-order', 'real-maintenance-request', 'real-legal-case', 'map-couriers', 'map-round', 'map-order', 'map-kitchen', 'stock-count', 'fitout-plan'],
   clinic: ['clinic-calendar', 'waiting-room', 'template-patient-intake', 'template-appointment-booking', 'real-clinic-appointment', 'clinic-consent', 'visit-feedback', 'clinic-intake', 'clinic-treatment', 'service-prices', 'services-languages', 'clinic-before-after', 'training-check', 'face-chart', 'treatment-course', 'clinic-branch'],
@@ -95,6 +95,7 @@ const SEARCH_WORDS = {
   'find-a-home': 'one question at a time typeform conversational lead buyer home search qualify qualifying enquiry real estate property apartment villa budget bedrooms areas full screen keyboard enter arrows letters',
   'training-check': 'quiz test exam assessment training staff check certification compliance score results marks grade right wrong answers correct answer feedback points clinic filler injectables nurse review check your answers before sending edit summary random order shuffle questions bank draw pool timed time limit countdown timer minutes',
   'customer-card': 'duplicate duplicates double twice same customer contact merge dedupe deduplicate already exists',
+  'account-manager': 'account manager salesperson owner left leaver former staff no longer offered retired discontinued archived inactive hidden option choice dropdown select picker kept held old value',
   'customer-from-email': 'ai assistant customer client contact company email e-mail signature paste fill auto fill autofill extract read parse business card vcard lead capture review accept reject undo chatgpt artificial intelligence',
   'enquiry-reply': 'ai assistant enquiry inquiry lead buyer message reply answer respond draft write rewrite polish improve grammar email whatsapp real estate property villa template review accept undo chatgpt artificial intelligence greeting salutation placeholder braces curly literal escape spaces trim',
   'clinic-consent': 'consent form signature sign signed esign e-signature evidence proof audit trail fingerprint hash tamper locked patient clinic treatment contract agreement',
@@ -565,6 +566,19 @@ export const DEMOS = [
       '[Start a new customer](?record=new), type orders@niletraders.example in Email: two customers have it. Press It’s a new customer on one: it goes, and stays gone for this customer.',
       'Press Open it on Nile Traders Co.: it opens, said to be like Nile Traders. Press Merge…: the two side by side, Nile Traders kept, its empty Tax ID and Website taking Nile Traders Co.’s.',
       'Pick a value of your own in a row, then Merge: Nile Traders Co. is gone, and Nile Traders opens with the values picked.',
+    ],
+  },
+  {
+    id: 'account-manager',
+    name: 'An account manager who has left',
+    category: 'fields',
+    query: 'page=account-manager&record=1&skin=underline',
+    blurb: 'Tarek Salem has left: he is offered to no one now, yet Nile Traders, the customer he looked after, still shows him as its account manager and keeps him when it is saved. Pick someone else and he is not offered back; a new customer never sees him. A choice’s option marked hidden, in the browser’s own list.',
+    howTo: [
+      'Account manager shows Tarek Salem. Open its list: he is not in it, only Mona Adel, Omar Hassan and Sara Nabil.',
+      'Pick Mona Adel, then open the list again: Tarek Salem is not offered back.',
+      'Save, then reload the page: Mona Adel is kept, and the list still has no Tarek Salem.',
+      '[Start a new customer](?record=new): Tarek Salem is not in its list either.',
     ],
   },
   {

@@ -6,6 +6,7 @@ import { replay as leadsQueue } from './crm/leads-queue';
 import { replay as dealStages } from './crm/deal-stages';
 import { replay as customerAccount } from './crm/customer-account';
 import { replay as customerCard } from './crm/customer-card';
+import { replay as accountManager } from './crm/account-manager';
 import { replay as customerFromEmail } from './crm/customer-from-email';
 import { replay as loading } from './crm/loading';
 import { replay as templateContactUs } from './crm/template-contact-us';
@@ -24,6 +25,7 @@ export const crm: Replays = {
   'deal-stages': dealStages,
   'customer-account': customerAccount,
   'customer-card': customerCard,
+  'account-manager': accountManager,
   'customer-from-email': customerFromEmail,
   loading,
   'template-contact-us': templateContactUs,

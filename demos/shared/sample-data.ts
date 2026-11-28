@@ -123,6 +123,7 @@ const ordersReview = pageFile(() => import('../../examples/pages/orders-review.p
 const waitingRoom = pageFile(() => import('../../examples/pages/waiting-room.page.json'));
 const activityLog = pageFile(() => import('../../examples/pages/activity-log.page.json'));
 const chartOfAccounts = pageFile(() => import('../../examples/pages/chart-of-accounts.page.json'));
+const accountManager = pageFile(() => import('../../examples/pages/account-manager.page.json'));
 
 /** The example pages every demo can show, by name: a page kept as JSON fetched as a demo opens it. */
 export const pages: Record<string, PageSource> = {
@@ -165,6 +166,8 @@ export const pages: Record<string, PageSource> = {
   viewing: relatedLists.pages.viewing,
   // A customer's card that says the customers it may duplicate, and merges two: shared/duplicates.ts.
   'customer-card': customerCardPage,
+  // A customer whose account manager has left: no longer offered to anyone (`hidden`), kept where a customer holds him.
+  'account-manager': accountManager,
   // A clinic's consent to treatment, signed: who, when and the answers' fingerprint kept, the answers locked (shared/consents.ts).
   'clinic-consent': consentPage,
   // A listing's photos as a set, the agent's listings showing each one's cover, and a clinic's before and after
@@ -822,6 +825,8 @@ export function sampleDataSource() {
       ...appointmentRecords(),
       // Two consents signed, one changed in the clinic's system after (shared/consents.ts).
       'clinic.consent': sampleConsents(),
+      // The customer Tarek Salem looked after before he left: his name kept as its account manager, offered to no one.
+      'crm.account': { 1: { name: 'Nile Traders', manager: 'tarek', city: 'Cairo' } },
       // Two buyers' enquiries about homes (shared/enquiry.ts).
       enquiry: ENQUIRY_RECORDS,
       // A purchase order waiting for approval, one under its limit, an expense rejected (shared/approvals.ts).
