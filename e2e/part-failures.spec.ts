@@ -420,6 +420,10 @@ const MODES: Record<string, (route: Route) => Promise<void>> = {
 };
 
 test.describe('each part failing in turn, from the one tag', () => {
+  // Every ask of the part answered as its mode says before the page closes: an ask the page made as the test ended had
+  // its handler still reading the real file it fetched when the page closed, and the read threw 'Response has been
+  // disposed' (0.37: 1 run in 3 under load). The page never met it: the handler, and the response it read, are the test's.
+  test.afterEach(async ({ page }) => page.unrouteAll({ behavior: 'wait' }));
   test('every part fieldia.js can ask for has a case here, and each case is a part of it', () => {
     const parts = builtParts().sort();
     // The table read right: every part's file is beside fieldia.js, the language add-ons (two letters) apart.
