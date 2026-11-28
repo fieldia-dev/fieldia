@@ -63,8 +63,8 @@ const MISTAKES: [string, Page][] = [
   [`fields.topic.options[2].value: "sales" is the value of an option before it: each option's value once`, made((p) => (fields(p)['topic']['options'] as unknown[]).push({ value: 'sales', label: 'Sales again' }))],
   ['layout.columns[1]: "name" is a column before it: each column once', { ...(base() as Page), data: { kind: 'record', model: 'contact' }, layout: { type: 'list', id: 'list', columns: ['name', 'name'] } } as unknown as Page],
   ['layout.children[1].options.countries: countries is "list" (Fieldia’s own, found by typing) or "native" (the browser’s own list)', made((p) => Object.assign(parts(p)[1], { widget: 'phone', options: { countries: 'all' } }))],
-  ['fieldia: "fieldia" says which format the page is written in: "0.13" for this Fieldia', made((p) => delete (p as Record<string, unknown>)['fieldia'])],
-  ['fieldia: this page is in format 0.99, newer than this Fieldia reads (0.13): update Fieldia to show it', made((p) => (p.fieldia = '0.99'))],
+  ['fieldia: "fieldia" says which format the page is written in: "0.14" for this Fieldia', made((p) => delete (p as Record<string, unknown>)['fieldia'])],
+  ['fieldia: this page is in format 0.99, newer than this Fieldia reads (0.14): update Fieldia to show it', made((p) => (p.fieldia = '0.99'))],
 ];
 
 describe('docs/agents.md says what the checks say', () => {
@@ -109,4 +109,21 @@ describe('docs/agents.md says what the checks say', () => {
     expect(stampPage(JSON.parse(fixed)).fieldia).toBe('0.3');
     expect(example).toContain('`stampPage` stamps the page `"0.3"`');
   });
+
+  it('an option no longer offered: as the guide writes it, stamped 0.14, its first value refused in the words it quotes', () => {
+    const section = GUIDE.split('## An option no longer offered')[1].split('\n## ')[0];
+    const option = '{ "value": "messenger", "label": "Messenger", "hidden": true }';
+    expect(section).toContain(`\`${option}\``);
+    const send = (more: Record<string, unknown> = {}) => ({ ...base(), fields: { ...base().fields, channel: { type: 'selection', label: 'How to send it', options: [{ value: 'email', label: 'E-mail' }, JSON.parse(option)], ...more } } });
+    expect(validatePage(send())).toMatchObject({ ok: true });
+    expect(wholeCheck(send()).ok).toBe(true);
+    expect(stampPage(send()).fieldia).toBe('0.14');
+    expect(section).toContain('stamped `"0.14"`');
+    const refused = validatePage(send({ default: 'messenger' }));
+    const words = refused.ok ? [] : refused.issues.map((issue) => `${issue.path}: ${issue.message}`);
+    expect(words).toHaveLength(1);
+    expect(section).toContain(`\`${words[0]}\``);
+    expect(wholeCheck(send({ default: 'messenger' })).ok).toBe(false);
+  });
 });
+

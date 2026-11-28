@@ -37,6 +37,23 @@ export function withCarriedOptions<P extends Pick<Page, 'fields'>>(page: P): P {
   return { ...page, fields };
 }
 
+/** An option no longer offered (`hidden`), whatever kind of list it is in: a page's own, or one the app's list gave. */
+export const isHidden = (option: object): boolean => (option as { hidden?: unknown }).hidden === true;
+
+/** Whether a choice has options no longer offered but kept where they are the answer (`options[].hidden`). */
+export const hidesOptions = (def: Field | LineField | undefined): boolean => def?.type === 'selection' && def.options.some((option) => isHidden(option));
+
+/**
+ * The options a choice offers for `value`, its answer: those not hidden, and a hidden one only while the answer holds
+ * it — still marked hidden, so what draws it shows the answer by its words and lists only the rest. The same options,
+ * in their order, when none is hidden.
+ */
+export function withoutHidden<T extends object & { value: unknown }>(options: readonly T[], value: unknown): T[] {
+  if (!options.some(isHidden)) return [...options];
+  const held = [value].flat();
+  return options.filter((option) => !isHidden(option) || held.includes(option.value));
+}
+
 /** Whether a choice's options show by a condition: one says when it hides (`invisible`). */
 const ruled = (options: readonly SelectionOption[] | undefined): boolean => !!options?.some((option) => option.invisible !== undefined && option.invisible !== false);
 

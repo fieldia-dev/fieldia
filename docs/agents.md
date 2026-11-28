@@ -95,8 +95,8 @@ did. The rest it draws in 0.36, saying them in the console and to `onError`, and
 | An option's value twice | `fields.topic.options[2].value: "sales" is the value of an option before it: each option's value once` | draws it, says it | each value once |
 | A list's column twice | `layout.columns[1]: "name" is a column before it: each column once` | draws it, says it | each column once |
 | A widget's option the format refuses | `layout.children[1].options.countries: countries is "list" (Fieldia’s own, found by typing) or "native" (the browser’s own list)` | draws it, says it | one of the values listed |
-| No `fieldia` | `fieldia: "fieldia" says which format the page is written in: "0.13" for this Fieldia` | refuses it | `"fieldia": "0.13"`, or `stampPage(page)` |
-| A format newer than the reader | `fieldia: this page is in format 0.99, newer than this Fieldia reads (0.13): update Fieldia to show it` | refuses it | a format Fieldia has had |
+| No `fieldia` | `fieldia: "fieldia" says which format the page is written in: "0.14" for this Fieldia` | refuses it | `"fieldia": "0.14"`, or `stampPage(page)` |
+| A format newer than the reader | `fieldia: this page is in format 0.99, newer than this Fieldia reads (0.14): update Fieldia to show it` | refuses it | a format Fieldia has had |
 
 Two more are warnings: `validatePage` says them, the page is still drawn.
 
@@ -193,6 +193,15 @@ kind Fieldia knows. The form's place would say "This form cannot be shown: its p
 `fields.email: a field needs a type Fieldia knows and a label` under "What is wrong", and the app's `onError` would hear
 it. In React, Vue and Angular the app around it stays. Had the agent fixed that alone, a 0.36 viewer would draw the
 page and say its other three mistakes, once in the console and to `onError`; a 0.37 viewer refuses it.
+
+## An option no longer offered
+
+A choice that must stop offering an option its saved answers still hold — a channel a server no longer offers —
+keeps the option and marks it hidden: `{ "value": "messenger", "label": "Messenger", "hidden": true }`. It is offered
+nowhere a person picks, yet a record that holds it keeps it, shown by its words, never taken out and never refused.
+Never delete such an option: a record holding it would be told it is no longer offered, and refused on save. A page
+with one is stamped `"0.14"`. Never make it the choice's first value: the checks refuse
+`fields.channel.default: "messenger" is an option no longer offered (hidden): a new answer would start on it. Start on one offered ("email"), or leave the first value out`.
 
 ## Where to read more
 

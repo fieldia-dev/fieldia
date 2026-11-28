@@ -1,12 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { lowestFormat, needOf, stampPage } from './stamp';
+import { lowestFormat, needOf, stampPage, stampProblem } from './stamp';
 import { checkPage } from './check-page';
 import { wholeCheck } from './check-whole';
 import { validatePage } from './validate';
 import { upgradePage } from './upgrade';
 import { FORMAT_VERSION, FORMAT_VERSIONS } from './version';
 import * as Viewer030 from './test-version-0.30';
+import * as Viewer036 from './test-version-0.36';
 import type { Page } from './page';
 
 /**
@@ -17,6 +18,8 @@ import type { Page } from './page';
  */
 const EXAMPLES = join(__dirname, '..', '..', '..', '..', '..', 'examples', 'pages');
 const read030 = (page: { fieldia?: unknown }) => Viewer030.formatProblem(upgradePage(page, { versions: Viewer030.FORMAT_VERSIONS, steps: [] }).fieldia, Viewer030.FORMAT_VERSIONS);
+/** The 0.36 viewer's format check, the last that reads format 0.13 (test-version-0.36.ts, held to its release). */
+const read036 = (page: { fieldia?: unknown }) => Viewer036.formatProblem(upgradePage(page, { versions: Viewer036.FORMAT_VERSIONS, steps: [] }).fieldia, Viewer036.FORMAT_VERSIONS);
 const page = (fields: Record<string, unknown>, more: Record<string, unknown> = {}): Page =>
   ({
     fieldia: FORMAT_VERSION,
@@ -52,6 +55,22 @@ describe('a page stamped with the lowest format it needs', () => {
     expect(lowestFormat(lines)).toBe('0.1');
     ((lines.layout as unknown as { children: Record<string, unknown>[] }).children[0])['cards'] = 'never';
     expect(lowestFormat(lines)).toBe('0.7');
+  });
+
+  it('a choice with an option no longer offered (`hidden`) is stamped 0.14, which the 0.36.1 viewer refuses with its words — and one with none stays as 0.36 read it', () => {
+    const send = page({ channel: { type: 'selection', label: 'How to send it', options: [{ value: 'email', label: 'E-mail' }, { value: 'messenger', label: 'Messenger' }] } });
+    expect(lowestFormat(send)).toBe('0.1');
+    expect(read036(stampPage(send))).toBeNull();
+    const fields = send.fields as unknown as Record<string, { options: Record<string, unknown>[] }>;
+    fields['channel'].options[1]['hidden'] = true;
+    expect(lowestFormat(send)).toBe('0.14');
+    expect(read036(stampPage(send))).toBe('this page is in format 0.14, newer than this Fieldia reads (0.13): update Fieldia to show it');
+    // Said false, as an option is offered anyway: the same key, the same format.
+    fields['channel'].options[1]['hidden'] = false;
+    expect(lowestFormat(send)).toBe('0.14');
+    // Said 0.13, it is under-stamped: warned of, at the option.
+    fields['channel'].options[1]['hidden'] = true;
+    expect(stampProblem({ ...send, fieldia: '0.13' }, needOf(upgradePage(send)))).toMatchObject({ path: 'fields.channel.options[1].hidden' });
   });
 
   it('relying on a default a later format changed needs that format: its step says so (`uses`), as the train makes a changed default', () => {

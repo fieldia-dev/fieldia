@@ -68,11 +68,18 @@ export type Option = z.infer<typeof OptionSchema>;
  * One choice of a page's own selection or a table line's, which may show or hide by a condition on the record's other
  * answers — a line's, on the line's values and `parent.` the record's — (`invisible`, as a part's): "Garden" hidden
  * unless the unit is a villa. A choice that a change hides while it is chosen is taken out of the answer, and the form
- * says so; one the record held as it was opened stays, and is said.
+ * says so; one the record held as it was opened stays, and is said. Or one no longer offered at all, yet a right answer
+ * where it is held (`hidden`): a channel a server has stopped offering, which saved records still name.
  */
 export const SelectionOptionSchema = OptionSchema.extend({
   /** Hidden while this holds (`true`, or a condition on the record's values; on a line, the line's and `parent.`). */
   invisible: ModifierSchema.optional(),
+  /**
+   * Never offered — in no list, radio group, search or typed pick — yet kept where the answer holds it: shown by its
+   * words as the answer, never taken out, never refused, never said to be no longer offered. Once another option is
+   * picked, it is not offered back.
+   */
+  hidden: z.boolean().optional(),
 })
   .strict()
   .meta({ id: 'SelectionOption' });

@@ -64,6 +64,7 @@ ${code(
   { "value": "yearly", "label": "Once a year", "caption": "1 payment, 3% off the rent", "icon": "money", "color": "#30c381" }
 ] }`
 )}
+<p>An option may stop being offered and still be a right answer where it is held — a channel a server no longer offers, a plan no longer sold: ${c('"hidden": true')} on it (format 0.14). No dropdown, Fieldia's own list, search, radio, checkbox or tag lists it or finds it by its words, unless the answer holds it: a record that does keeps it, shown by its words, never taken out, never refused on save, never said to be no longer offered — and once another is picked, it is not offered back. An option of your app's list may say it too.</p>
 <p>A link's suggestions show what your data source gives of each record (<a href="/data/#related">what a link shows</a>): its picture, or its colour as Flectra numbers them, before its name; its first line of ${c('details')} under it — a staff member's role, a service's price — and its ${c('aside')} at the row's end. Each is named by its record's name alone, as it always was; what it shows besides describes it, read after the name. In the designer: a choice's <em>Describe the options</em>, then each option's Second line, Icon and Colour. Open <a href="/demos/plain/?page=template-appointment-booking&amp;theme=apple">the booking template</a>.</p>
 
 <h2 id="masks">Masks and one-time codes</h2>

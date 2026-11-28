@@ -1,6 +1,6 @@
 import type { Field, LineField, Option, SelectionOption } from '../format/field';
 import type { Page } from '../format/page';
-import { optionsField, optionsList } from '../format/choice-options';
+import { optionsField, optionsList, withoutHidden } from '../format/choice-options';
 import { compileModifier, type CompiledModifier } from '../expression/modifier';
 import type { ExpressionEnv, FunctionTable } from '../expression/functions';
 import { expressionEnv, lineContext, recordContext, type About, type AppReads } from './env';
@@ -90,10 +90,12 @@ export function optionRules(host: OptionsHost): OptionRules {
     const sub = (page.fields[lines] as Extract<Field, { type: 'one2many' }>).fields[column] as Extract<LineField, { type: 'selection' }>;
     const options = (optionsList(sub.optionsFrom) && host.state().choices[`${lines}.${line.key}.${column}`]?.options) || sub.options;
     const rules = lineOptionRules.get(lines)?.get(column);
-    if (!rules) return [...options];
+    // A hidden one only while the line's answer holds it (`options[].hidden`).
+    const kept = withoutHidden(options, line.values[column]);
+    if (!rules) return kept;
     const context = lineContext(line.values, (page.fields[lines] as Extract<Field, { type: 'one2many' }>).fields as Record<string, LineField>, record, line.id ?? null);
     const env = { ...app, today };
-    return options.filter((o) => !rules.get(o.value)?.evaluate(context, env));
+    return kept.filter((o) => !rules.get(o.value)?.evaluate(context, env));
   }
 
   function offeredIn(name: string, values: Readonly<Values>, read: { context: Record<string, unknown>; env: ExpressionEnv }, seen: readonly string[] = []): Option[] {
@@ -102,12 +104,14 @@ export function optionRules(host: OptionsHost): OptionRules {
     let options: readonly Option[];
     if (carried && page.fields[carried.field]?.type === 'selection' && !seen.includes(carried.field)) {
       const picked = new Set([values[carried.field]].flat().filter((value) => value !== null && value !== undefined));
-      // A "None of these" goes alone: it is no choice to carry.
+      // A "None of these" goes alone: it is no choice to carry. One picked there is offered here, hidden there or not.
       const from = offeredIn(carried.field, values, read, [...seen, name]).filter((o) => !o.exclusive && picked.has(o.value) === (carried.picked !== false));
-      options = [...from.map(({ invisible: _, ...option }: SelectionOption) => option), ...def.options];
+      options = [...from.map(({ invisible: _, hidden: __, ...option }: SelectionOption) => option), ...def.options];
     } else options = (fromList(name) && host.state().choices[name]?.options) || def.options;
+    // A hidden one only while the answer holds it (`options[].hidden`).
+    const kept = withoutHidden(options, values[name]);
     const rules = optionRules.get(name);
-    return rules ? options.filter((o) => !rules.get(o.value)?.evaluate(read.context, read.env)) : [...options];
+    return rules ? kept.filter((o) => !rules.get(o.value)?.evaluate(read.context, read.env)) : kept;
   }
 
   /**

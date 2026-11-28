@@ -47,7 +47,12 @@ export function checkSense(def: Field | LineField, path: string, report: (path: 
     const given = own.multiple ? (Array.isArray(first) ? first : [first]) : [first];
     if (own.multiple && !Array.isArray(first)) return report(at, `${said} is one value: a choice of several starts with a list of them, as [${said}]`);
     const unknown = given.find((value) => !values.has(JSON.stringify(value)));
-    if (unknown !== undefined) report(at, `${JSON.stringify(unknown)} is not one of the field's options: its first value is one of ${[...values].join(', ')}`);
+    if (unknown !== undefined) return report(at, `${JSON.stringify(unknown)} is not one of the field's options: its first value is one of ${[...values].join(', ')}`);
+    // One no longer offered (`hidden`) is kept where an answer holds it: a new answer starting on it would hold it too.
+    const hidden = new Set(own.options.filter((option) => option && typeof option === 'object' && (option as { hidden?: unknown }).hidden === true).map((option) => JSON.stringify(option.value ?? null)));
+    const offered = [...values].filter((value) => !hidden.has(value));
+    const unoffered = given.find((value) => hidden.has(JSON.stringify(value)));
+    if (unoffered !== undefined) report(at, `${JSON.stringify(unoffered)} is an option no longer offered (hidden): a new answer would start on it. Start on one offered${offered.length ? ` (${offered.join(', ')})` : ''}, or leave the first value out`);
   }
 }
 

@@ -17,7 +17,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ],
       "description": "The format the page is written in, so a reader can tell one it cannot read yet (a newer Fieldia's) from one it can bring up to date (an older one's: `upgradePage`). A page made now says FORMAT_VERSION."
     },
@@ -2430,6 +2431,10 @@
         "invisible": {
           "$ref": "#/$defs/Modifier",
           "description": "Hidden while this holds (`true`, or a condition on the record's values; on a line, the line's and `parent.`)."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Never offered — in no list, radio group, search or typed pick — yet kept where the answer holds it: shown by its words as the answer, never taken out, never refused, never said to be no longer offered. Once another option is picked, it is not offered back."
         }
       },
       "required": [

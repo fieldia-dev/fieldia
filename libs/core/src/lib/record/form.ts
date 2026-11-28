@@ -1,6 +1,6 @@
 import type { ActionStep } from '../format/actions';
 import type { DefinitionsFrom, Field, Fields, LineField, Option, PropertyDefinition } from '../format/field';
-import { changesOptions, hasOptionRules, optionRulesPart, optionsField, optionsList, type OptionRulesPart } from '../format/choice-options';
+import { changesOptions, hasOptionRules, hidesOptions, optionRulesPart, optionsField, optionsList, withoutHidden, type OptionRulesPart } from '../format/choice-options';
 import type { OptionRules, TakenOption } from './option-rules';
 import type { ButtonNode, FieldNode, FormNode, HeadLink, LayoutNode, MenuItem, Modifier, PressUndo, RelatedNode, RootLayout, StatButton, StepNode } from '../format/layout';
 import type { Page } from '../format/page';
@@ -756,13 +756,14 @@ export interface Form {
   /**
    * The options a choice offers now: its own — or those its list gave (`optionsFrom.list`), or those picked in the
    * question they are carried from (`optionsFrom.field`), its own after them — less those whose condition hides them
-   * (`options[].invisible`). A table line's by its cell's path (`field.lineKey.subfield`), its conditions read on that
-   * line. Null for a field that is no choice.
+   * (`options[].invisible`), and less those no longer offered (`options[].hidden`) but for one the answer holds: it
+   * stays, still marked hidden, so a widget shows the answer by its words and lists only the rest. A table line's by
+   * its cell's path (`field.lineKey.subfield`), its conditions read on that line. Null for a field that is no choice.
    */
   offered(field: string): readonly Option[] | null;
   /**
-   * Whether a choice's options change with the record's answers: a condition on one, or carried from another question.
-   * A table line's by its cell's path: a condition on one of its column's options.
+   * Whether a choice's options change with the record's answers: a condition on one, carried from another question, or
+   * a hidden one, offered only while it is the answer. A table line's by its cell's path: the same of its column's.
    */
   offersChange(field: string): boolean;
   /**
@@ -2213,7 +2214,7 @@ function innerForm(options: FormOptions, within: string[], place?: Place, outer?
   function lineOffered(lines: string, line: Line, column: string, record: Record<string, unknown>): Option[] {
     if (optionKit) return optionKit.lineOffered(lines, line, column, record);
     const sub = (page.fields[lines] as Extract<Field, { type: 'one2many' }>).fields[column] as Extract<LineField, { type: 'selection' }>;
-    return [...((optionsList(sub.optionsFrom) && state.choices[`${lines}.${line.key}.${column}`]?.options) || sub.options)];
+    return withoutHidden((optionsList(sub.optionsFrom) && state.choices[`${lines}.${line.key}.${column}`]?.options) || sub.options, line.values[column]);
   }
 
   /** Options in words, as a sentence joins them: "Garden and Pool". */
@@ -4588,7 +4589,7 @@ function innerForm(options: FormOptions, within: string[], place?: Place, outer?
 
     offered(name) {
       const cell = cellOf(name);
-      if (!cell) return page.fields[name]?.type === 'selection' ? (optionKit ? optionKit.offered(name, state.values, reading()) : everyOption(name)) : null;
+      if (!cell) return page.fields[name]?.type === 'selection' ? (optionKit ? optionKit.offered(name, state.values, reading()) : withoutHidden(everyOption(name), state.values[name])) : null;
       const lines = page.fields[cell.table];
       const line = lineAt(cell.table, cell.key);
       return lines?.type === 'one2many' && lines.fields[cell.column]?.type === 'selection' && line ? lineOffered(cell.table, line, cell.column, reading().context) : null;
@@ -4596,7 +4597,8 @@ function innerForm(options: FormOptions, within: string[], place?: Place, outer?
     offersChange(name) {
       const cell = cellOf(name);
       const lines = cell ? page.fields[cell.table] : undefined;
-      return changesOptions(cell ? (lines?.type === 'one2many' ? lines.fields[cell.column] : undefined) : page.fields[name]);
+      const def = cell ? (lines?.type === 'one2many' ? lines.fields[cell.column] : undefined) : page.fields[name];
+      return changesOptions(def) || hidesOptions(def);
     },
 
     waitsFor(name) {
