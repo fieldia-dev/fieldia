@@ -78,27 +78,36 @@ function mistake(page: Json, next: () => number, ruled = false): Json {
   return copy;
 }
 
-/** The mistakes the stream makes, in every example page: the smaller pages more often, as each costs a check of the whole page. */
-function mistakes(): Json[] {
-  const next = stream(0x0f1e1d1a);
-  const out: Json[] = [];
-  for (const { page } of PAGES) {
+/** A page's own seed, from its file's name (FNV-1a): its mistakes the same on every run, whatever pages come beside it. */
+const seedOf = (name: string) => [...name].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0, 0x0f1e1d1a);
+
+/**
+ * The mistakes each example page's own stream makes in it: the smaller pages more often, as each costs a check of the
+ * whole page; with each mistake its place among its page's (`nth`). A page added makes its own and moves no other's:
+ * one stream through every page made each page's mistakes from where the pages before it left off, and 0.37's one
+ * example page more (account-manager) changed every mistake after it, the weaker checks' counts with them (rules 10 → 3).
+ */
+function mistakes(): { page: Json; nth: number }[] {
+  const out: { page: Json; nth: number }[] = [];
+  for (const { name, page } of PAGES) {
+    const next = stream(seedOf(name));
     const times = JSON.stringify(page).length > 40000 ? 2 : 10;
-    for (let i = 0; i < times; i++) out.push(mistake(page, next), mistake(page, next, true));
+    for (let i = 0; i < times; i++) out.push({ page: mistake(page, next), nth: 2 * i }, { page: mistake(page, next, true), nth: 2 * i + 1 });
   }
   return out;
 }
-const MADE = mistakes();
+const MISTAKES_MADE = mistakes();
+const MADE = MISTAKES_MADE.map(({ page }) => page);
 const VALIDATED = MADE.map((page) => validatePage(page).ok);
 
 /**
- * Where a check says otherwise than `validatePage` among the mistakes (every `step`th): how many, and the first few with
- * what the one refusing said.
+ * Where a check says otherwise than `validatePage` among the mistakes (every `step`th of each page's): how many, and the
+ * first few with what the one refusing said.
  */
 function disagreements(check: (page: Json, i: number) => boolean, step = 1) {
   const at: number[] = [];
   MADE.forEach((page, i) => {
-    if (i % step === 0 && check(page, i) !== VALIDATED[i]) at.push(i);
+    if (MISTAKES_MADE[i].nth % step === 0 && check(page, i) !== VALIDATED[i]) at.push(i);
   });
   const said = (i: number) => {
     const refused = VALIDATED[i] ? wholeCheck(MADE[i]) : validatePage(MADE[i]);
@@ -166,7 +175,7 @@ describe('the whole check refuses what validatePage refuses', () => {
       patterns: disagreements(quick(weakened((node) => delete node['pattern'])), 3).count,
       choices: disagreements(quick(weakened((node) => delete node['enum'])), 3).count,
     };
-    // 26 Oct: 999, 10, 7, 43 and 7 of them.
+    // 26 Oct: 999, 10, 7, 43 and 7 of them; 28 Nov, each page making its own mistakes (131 pages): 1051, 8, 9, 29 and 11.
     expect(counts.outline).toBeGreaterThan(700);
     expect(counts.rules).toBeGreaterThan(4);
     expect(counts.keys).toBeGreaterThan(3);
