@@ -131,20 +131,28 @@ for (const area of AREAS as { id: string; label: string }[]) {
  * day. A replay that wrote a day of its own ran out on the day after it (0.36: the time-off request on 28 Oct, the
  * lease's month on 1 Nov, the quote's "Needed by" on 16 Dec); one that did not page on at a month's end, or took
  * tomorrow in today's year, failed on those days. Every replay on any day: FIELDIA_HOWTO_DAY=2027-02-28T09:00:00.
+ * The two a phone draws another way, on the phone too: the showroom's agenda, which opens on today and the six days
+ * after it (0.37: a Saturday's replay stepped past the next week's drives it already showed), and the clinic's day,
+ * whose Saturday has no hour free after 15:00 but from 10:00 to noon (its visits are drawn again as the hours pass:
+ * 0.37's replay that asked for one failed each Saturday afternoon) — on a Saturday afternoon too.
  */
 const DAYS = ['2026-10-31T10:00:00', '2026-12-31T21:00:00', '2027-02-28T09:00:00'];
-const COUNTING_FROM_TODAY = ['real-time-off', 'template-leave-request', 'test-drive', 'test-drives', 'template-quote-request', 'template-appointment-booking', 'clinic-branch', 'visit-feedback', 'invoices', 'real-legal-case', 'listing', 'lease', 'kinds'];
+const COUNTING_FROM_TODAY = ['real-time-off', 'template-leave-request', 'test-drive', 'test-drives', 'template-quote-request', 'template-appointment-booking', 'clinic-branch', 'visit-feedback', 'invoices', 'real-legal-case', 'listing', 'lease', 'kinds', 'clinic-calendar'];
+const ON_THE_PHONE_TOO = ['test-drives', 'clinic-calendar'];
+const MORE_DAYS: Record<string, string[]> = { 'clinic-calendar': ['2026-11-07T15:00:00'] };
 test.describe('the how-to on other days', () => {
   for (const id of COUNTING_FROM_TODAY) {
     const demo = DEMOS.find((one: { id: string }) => one.id === id) as Demo;
-    for (const day of DAYS) {
+    for (const day of [...DAYS, ...(MORE_DAYS[id] ?? [])]) {
       test(`${id} on ${day.slice(0, 10)}`, { tag: ['@how-to', '@other-days'] }, async ({ page, isMobile }, testInfo) => {
-        test.skip(testInfo.project.name !== 'chromium', 'on other days in Chromium alone: what counts from today is the same in each engine');
+        const here = testInfo.project.name === 'chromium' || (testInfo.project.name === 'how-to-phone' && ON_THE_PHONE_TOO.includes(id));
+        test.skip(!here, 'on other days in Chromium alone: what counts from today is the same in each engine (a phone’s own view, on the phone too)');
         await replayed(page, isMobile, testInfo, areaOf(id) as string, demo, day);
       });
     }
   }
   test('names demos the catalogue has', () => {
     expect(COUNTING_FROM_TODAY.filter((id) => !DEMOS.some((one: { id: string }) => one.id === id))).toEqual([]);
+    expect([...ON_THE_PHONE_TOO, ...Object.keys(MORE_DAYS)].filter((id) => !COUNTING_FROM_TODAY.includes(id))).toEqual([]);
   });
 });

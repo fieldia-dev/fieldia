@@ -44,9 +44,12 @@ export const replay: DemoReplay = {
         const inWeek = (week: string[]) => all.filter(({ from }) => week.includes(from.day)).sort((a, b) => (a.drive.start < b.drive.start ? -1 : 1));
         let drives = inWeek(weekOn(0));
         // Late in the week — a Saturday, a Sunday — its drives are behind it (the showroom books from today on): the
-        // next week's, as a person looks on to them (0.36's replays on other days).
+        // next week's, as a person looks on to them (0.36's replays on other days). A phone opens on the agenda, what
+        // comes — today and the six days after it, into the next week — so it shows them as it opens: its next would go
+        // past them, to the seven days after those.
         lookedOn = drives.length <= 3;
-        if (lookedOn) {
+        if ((await page.locator('.fd-cal').getAttribute('data-range')) === 'agenda') drives = inWeek([0, 1, 2, 3, 4, 5, 6].map((n) => berlinDay(n).label.split(' ').slice(0, 3).join(' ')));
+        else if (lookedOn) {
           await press(page.locator('.fd-cal-step').nth(1));
           drives = inWeek(weekOn(7));
         }
@@ -107,6 +110,8 @@ export const replay: DemoReplay = {
       async run({ page, phone, press, see }) {
         // A phone opens on the week's agenda, its days' names headings: Week shows them as names to press.
         if (phone) await press(page.getByRole('button', { name: 'Week', exact: true }));
+        // Its week today's (the agenda showed the next one's drives without a step): the next one, as on a desktop.
+        if (phone && lookedOn) await press(page.locator('.fd-cal-step').nth(1));
         const tomorrow = berlinDay(1);
         // In the next week where the first step looked on to it: its Tuesday.
         const pressed = lookedOn ? berlinDay(8 - ((berlinDay(0).weekday + 6) % 7)) : tomorrow.weekday === 1 ? berlinDay(0) : tomorrow;

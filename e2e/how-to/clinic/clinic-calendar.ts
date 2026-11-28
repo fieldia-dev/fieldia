@@ -93,9 +93,12 @@ export const replay: DemoReplay = {
           await press(page.getByRole('group', { name: 'Show the calendar by' }).getByRole('button', { name: 'Day' }));
           await calSettled(page);
         }
+        // Her first slot from 15:00 with an hour free after it; on a day booked closer than that (each Saturday: no gap
+        // of hers is longer than three quarters), her first free one from 15:00, else from the morning on — a press
+        // makes an hour's appointment wherever it lands.
         const nour = calColumn(page, 'Dr Nour Adel');
-        const minutes = (await freeFrom(nour, 15 * 60, 4))!;
-        expect(minutes).toBeDefined();
+        const minutes = ((await freeFrom(nour, 15 * 60, 4)) ?? (await freeFrom(nour, 15 * 60, 1)) ?? (await freeFrom(nour, 9 * 60, 1)))!;
+        expect(minutes, 'a free slot in Dr Nour Adel’s column').toBeDefined();
         await press(nour.locator(`.fd-cal-slot[data-minutes="${minutes}"]`));
         const dialog = page.getByRole('dialog', { name: 'New' });
         await see(dialog).toBeVisible();
