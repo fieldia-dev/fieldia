@@ -354,6 +354,23 @@ before.
   box's refusal hint keeps). A card's box is described by its error, as a
   table's cell's is, and CodeMirror's JSON editor says a number too long to keep
   as written in the words the form keeps it with, as VS Code's editor does.
+- **A phone no longer zooms in on a box it is tapped on.** On the owner's
+  iPhone the survey's boxes and its Next button ran off the screen's right edge.
+  The likely cause: iOS Safari zooms the page in when a box whose words are
+  under 16px takes the focus, and leaves it zoomed, and Fieldia's boxes were 14px
+  (a table's cells and a list's custom filter 13.5px, a pasted table's catcher
+  13.3px). Now, on a
+  touch phone — a device whose pointer is a finger, `(hover: none) and (pointer:
+  coarse)` — every box a person types or picks in is 16px at least: an input of
+  every text-like type, a textarea, a select and an editable text (the formatted
+  text, CodeMirror's and VS Code's editors), in a form, a list, a dialog, a sheet,
+  a table's cell, the designers and every part, by one rule in the widgets'
+  stylesheet that is over each box's own size; a box already larger keeps its
+  size (a record's title, the survey designer's). The demos' own frame (its
+  menu's filter, the theme picker, the waits demo's choices) and fieldia.dev's
+  gallery search do the same. Nothing changes with a mouse, nor on a laptop
+  whose touchscreen is not its pointer. The page can still be pinched to zoom:
+  no viewport setting stops it.
 - Demos: the vendor bill's copy keeps no number and no dates, as Odoo's draft copy
   (`"copy": false` on its number, bill date and due date): its number is a
   draft's, "Draft", until Confirm gives it its number, as a new bill's is. The
@@ -605,6 +622,15 @@ before.
     `form.getState().errors`, which still holds them, and counts one. A card's
     box is described by its `.fd-cell-error` (`aria-describedby`); CodeMirror's
     `.fd-code-error` says a number too long to keep in the field's error's words.
+  - (fix) (change) On a touch phone (`(hover: none) and (pointer: coarse)`) every
+    box a person types or picks in is 16px at least, where it was 14px or less:
+    an app's phone screenshots change (a box 3px taller in the outlined look),
+    its desktop ones do not. The rule weighs nothing and insists
+    (`!important`), so it is over any size an app's own rule gives Fieldia's
+    boxes; one larger than 16px keeps it by saying it in `--fd-box-font-size`
+    too, as Fieldia's titles do. An app that wants its own size on a phone, and
+    a phone that zooms in, sets `--fd-touch-font-size: 0px` on its form (each box
+    at the size of the words round it), or gives its own rule `!important`.
 - *Translators:* (adds) the designer's new words in ar, es, fa, tr and ur —
   "Copied with the record" and its hint, a filter's Group and its hint, the
   example word and the refusal — are machine-made and not yet reviewed by a

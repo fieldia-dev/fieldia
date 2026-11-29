@@ -295,13 +295,27 @@ const SKINS_CSS = /* css */ `
 .fd-input[aria-invalid="true"] { border-color: var(--fd-error); }
 .fd-form:is([data-fd-skin="outlined"], [data-fd-skin="quiet"]) .fd-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px rgba(255, 38, 5, 0.06); }
 .fd-textarea { resize: vertical; min-height: 64px; }
+/* On a touch phone, the words in every box a person types or picks in are 16px at least: iOS Safari zooms the page in
+   when a box under 16px takes the focus, and leaves it zoomed, wider than the screen (0.37's survey on an iPhone). A
+   phone is a device whose pointer is a finger, coarse and unable to hover (a tablet held in the hand too); a desktop,
+   and a laptop whose touchscreen is not its pointer, keep their sizes. One rule for every box Fieldia draws — input,
+   textarea, select and an editable text, in a form, a list, a dialog, a sheet or a part — that weighs nothing and
+   insists: it is over each box's own size whatever rule set it (a table's 13.5px, a look's size, a filter's), and a
+   host's own rule that insists is over it. A box made larger than the words round it says its size again in
+   --fd-box-font-size, which it keeps (a title's 24px); one of 16px or over in a box of the same size needs nothing.
+   --fd-touch-font-size: 0px keeps each box at the size of the words round it. */
+@media (hover: none) and (pointer: coarse) {
+  :where(.fd-form, .fd-theme) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select, [contenteditable]:not([contenteditable="false"])) {
+    font-size: max(var(--fd-touch-font-size, 16px), var(--fd-box-font-size, 1em)) !important;
+  }
+}
 /* One line that wraps (a record's title): as tall as its words, never a grip to resize, read from its start; its words
    whole, a word broken only when it is longer than the line (a web address, a German compound), at the line's end or
    at a soft hyphen the words carry. Never hyphenated by the browser: "auto" broke words that fit the next line whole,
    as Firefox does ("re-leasing"), and no rule hyphenates only a word too long for any line. */
 .fd-line-wraps { display: block; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word; hyphens: manual; line-height: 1.25; }
 /* On a phone, a record's name a size smaller, so a long word fits a line beside its photo. */
-@container (max-width: 520px) { .fd-form .fd-title .fd-field .fd-line-wraps { font-size: 20px; } }
+@container (max-width: 520px) { .fd-form .fd-title .fd-field .fd-line-wraps { font-size: 20px; --fd-box-font-size: 20px; } }
 .fd-select { appearance: auto; }
 .fd-number { display: flex; align-items: baseline; gap: 6px; }
 .fd-number-input { font-variant-numeric: tabular-nums; }
@@ -686,7 +700,7 @@ textarea.fd-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monosp
 .fd-form[data-fd-skin="underline"] .fd-avatar > * { grid-column: 1 !important; }
 .fd-avatar .fd-button-link { flex-basis: auto; font-size: 12.5px; }
 /* The title and subtitle themselves: big, their labels only for screen readers. */
-.fd-title > .fd-field .fd-input { font-size: 24px; font-weight: 600; min-height: 40px; }
+.fd-title > .fd-field .fd-input { font-size: 24px; --fd-box-font-size: 24px; font-weight: 600; min-height: 40px; }
 .fd-form[data-fd-skin="underline"] .fd-title > .fd-field { grid-template-columns: minmax(0, 1fr); }
 .fd-form[data-fd-skin="underline"] .fd-title > .fd-field > * { grid-column: 1; }
 .fd-title > .fd-field > .fd-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

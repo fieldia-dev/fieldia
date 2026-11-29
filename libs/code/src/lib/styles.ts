@@ -10,6 +10,9 @@ export const CODE_CSS = `
   color: var(--fd-text); font-size: 13px; min-height: 96px; max-height: 360px;
 }
 .fd-code .cm-editor.cm-focused { outline: 2px solid var(--fd-focus); outline-offset: 1px; }
+/* On a touch phone the whole editor at its typed words' size, 16px at least (the widgets' rule for every box sets them):
+   its line numbers beside its lines, never a size smaller. */
+@media (hover: none) and (pointer: coarse) { .fd-code .cm-editor { font-size: max(var(--fd-touch-font-size, 16px), 13px); } }
 .fd-code .cm-scroller { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.5; }
 .fd-code .cm-gutters { background: var(--fd-page); color: var(--fd-muted); border-inline-end: 1px solid var(--fd-border); }
 /* JSON that does not read: the box's edge in the error colour, the line where it breaks shaded, the character that cannot be there underlined. */

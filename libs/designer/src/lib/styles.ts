@@ -20,7 +20,7 @@ export const DESIGNER_CSS = /* css */ `
   display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
   background: var(--fd-surface); border: 1px solid var(--fd-border); border-radius: var(--fd-radius); padding: 10px 14px;
 }
-.fd-designer-title { font-size: 17px; font-weight: 600; flex: 1 1 220px; max-width: 420px; min-width: 0; line-height: 1.3; }
+.fd-designer-title { font-size: 17px; --fd-box-font-size: 17px; font-weight: 600; flex: 1 1 220px; max-width: 420px; min-width: 0; line-height: 1.3; }
 /* A title's box that wraps its words where its room ends (growing-box.ts): one row, as tall as its words. */
 .fd-growing { display: block; box-sizing: border-box; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word; }
 /* Where the page stands; pressed, the versions published. */
@@ -217,7 +217,7 @@ export const DESIGNER_CSS = /* css */ `
   .fd-designer-bar { padding: 10px; gap: 8px; flex-wrap: nowrap; }
 }
 @container (max-width: 620px) {
-  .fd-designer-bar > .fd-designer-title { flex: 1 1 0; max-width: none; font-size: 15px; padding-inline: 8px; }
+  .fd-designer-bar > .fd-designer-title { flex: 1 1 0; max-width: none; font-size: 15px; --fd-box-font-size: 15px; padding-inline: 8px; }
   .fd-designer-bar > .fd-button-primary { flex: none; padding-inline: 12px; }
   .fd-bar-more { display: inline-grid; place-items: center; flex: none; width: 36px; padding-inline: 0; }
   .fd-bar-more > .fd-dicon { width: 20px; height: 20px; }
@@ -566,7 +566,8 @@ export const DESIGNER_CSS = /* css */ `
 .fd-survey-head { position: relative; display: grid; gap: 6px; background: var(--fd-surface); border: 1px solid var(--fd-border); border-radius: 8px; padding: 26px 24px 22px; }
 .fd-survey-head::before { content: ""; position: absolute; top: -1px; inset-inline: -1px; height: 10px; background: var(--fd-accent); border-radius: 8px 8px 0 0; }
 .fd-survey-head-title { font-size: 32px !important; line-height: 1.25; }
-.fd-survey-head-description { font-size: 14px !important; }
+/* Over the line's own font, which comes before; a phone's 16px over it in turn (the widgets' sheet). */
+.fd-line > .fd-survey-head-description { font-size: 14px; }
 .fd-survey-canvas .fd-designer-pages { gap: 12px; }
 /* A page: its own card, its number on a tab over it. */
 .fd-survey-canvas .fd-design-step { background: none; border: 0; padding: 0; gap: 12px; border-radius: 0; }
@@ -579,7 +580,7 @@ export const DESIGNER_CSS = /* css */ `
 .fd-step-head-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .fd-step-title-box { flex: 1 1 14rem; min-width: 0; }
 .fd-step-tools { flex: none; display: inline-flex; align-items: center; gap: 8px; }
-.fd-survey-canvas .fd-step-title { font-size: 22px; font-weight: 400; }
+.fd-survey-canvas .fd-step-title { font-size: 22px; --fd-box-font-size: 22px; font-weight: 400; }
 .fd-survey-canvas .fd-step-selected { border: 0; }
 .fd-survey-canvas .fd-step-selected > .fd-step-head { box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12); }
 .fd-survey-canvas .fd-step-selected > .fd-step-head::after { content: ""; position: absolute; inset-block: -1px; inset-inline-start: -1px; width: 6px; background: var(--fd-accent); border-end-start-radius: 8px; }

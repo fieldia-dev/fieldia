@@ -242,6 +242,8 @@ tr:last-child td { border-bottom: none; }
 .gallery-find { display: grid; gap: 6px; flex: 1 1 320px; max-width: 520px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .gallery-find input { font: inherit; font-weight: 400; font-size: 15px; padding: 9px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .gallery-find input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+/* On a touch phone 16px, as Fieldia's boxes are: iOS Safari zooms the page in on a box under 16px when it is tapped. */
+@media (hover: none) and (pointer: coarse) { .gallery-find input { font-size: 16px; } }
 .gallery-by { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); }
 .gallery-by button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; min-height: 32px; }
 .gallery-by button[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); }

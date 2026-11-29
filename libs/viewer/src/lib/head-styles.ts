@@ -135,7 +135,7 @@ export const HEAD_PART_CSS = /* css */ `
 .fd-head-number { flex: none; min-inline-size: 40px; margin-block-start: 4px; margin-inline-end: 5px; font-size: 18px; line-height: 24px; color: color-mix(in srgb, var(--fd-text) 85%, #000); font-variant-numeric: tabular-nums; }
 .fd-form .fd-head-title > .fd-field { flex: 1 1 auto; min-width: 0; display: block; }
 .fd-form .fd-head-title > .fd-title-side { flex: none; min-height: 32px; align-content: center; }
-.fd-form .fd-head-title > .fd-field > .fd-input { width: 100%; height: 32px; font-size: 18px; padding-inline: 11px; color: var(--fd-text); }
+.fd-form .fd-head-title > .fd-field > .fd-input { width: 100%; height: 32px; font-size: 18px; --fd-box-font-size: 18px; padding-inline: 11px; color: var(--fd-text); }
 /* The title wraps rather than being cut (a textarea that says it is one line): one line of it 32px tall, its
    words where a box's stand, 12px in; a long one grows a line of 24px at a time, read from its start. No margin round
    it, which Firefox gives a textarea and an input has none of. */

@@ -185,6 +185,9 @@ body.dn-open #demo-nav { transform: none; box-shadow: 0 0 24px rgba(15, 23, 42, 
 .dn-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--dh-line); font-weight: 700; }
 .dn-close { border: none; background: none; font-size: 18px; color: var(--dh-muted); cursor: pointer; padding: 0 4px; }
 .dn-filter { margin: 12px; padding: 7px 10px; border: 1px solid var(--dh-edge); border-radius: 8px; font: inherit; font-size: 13.5px; color: var(--dh-ink); background: var(--dh-surface); }
+/* On a touch phone the frame's own boxes are 16px, as Fieldia's are (its widgets' sheet): iOS Safari zooms the page in on
+   a box under 16px when it is tapped. */
+@media (hover: none) and (pointer: coarse) { .dn-filter, .dh-theme select { font-size: 16px; } }
 .dn-list { flex: 1; overflow-y: auto; padding: 0 8px 12px; }
 .dn-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dh-muted); padding: 14px 8px 4px; }
 .dn-item { display: block; padding: 6px 10px; border-radius: 6px; color: var(--dh-ink); text-decoration: none; }

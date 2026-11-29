@@ -5,7 +5,9 @@ for every demo's how-to (`e2e/how-to.spec.ts`, the `how-to-phone` project) and t
 Chromium at a phone's size with a phone's slower CPU for the perf gates. It never runs a real device: not iOS Safari
 itself, its keyboard rising over the page and its zoom on a small box, its camera and microphone prompts, the one-time
 code it offers from a text message, its pinch and its long press, its own way of going offline, or Chrome on a real
-Android phone. Playwright cannot drive any of those (and its WebKit on Linux is not Safari).
+Android phone. Playwright cannot drive any of those (and its WebKit on Linux is not Safari). What makes iOS Safari
+zoom in on a box is held in CI all the same: on a touch phone, in WebKit and Chromium, no box a person types or picks
+in has words under 16px (`e2e/phone-zoom.spec.ts`, 0.37); whether a real iPhone then stays unzoomed is this page's.
 
 From 0.37.0, each minor waits for a real iPhone and a real Android phone checked by hand; 0.36.0 was checked only by
 CI's phones (WebKit iPhone 14 with touch, Chromium at a phone's size). The checklist came in 0.36.0, and no person

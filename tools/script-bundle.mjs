@@ -1693,7 +1693,11 @@ if (/\\u06[2-4][0-9a-f]/i.test(code)) throw new Error('the script bundle carries
 // with one drawn as its options change, its problem's list without them (choice-options.ts, form.ts, check.ts), and a
 // dropdown's held one out of its list and out of reach (widgets.ts): 564,455 measured before, 564,799 after (+344), to
 // 551.6.
-const BUDGET_KB = 551.6;
+// 0.37 (p37-sixteen, 29 Nov), needed before every first draw on a phone — every box's words 16px at least on a touch
+// phone, which iOS Safari zooms the page in on under 16px (the survey on the owner's iPhone): the one rule in the main
+// sheet over every box's own size (styles.ts), and the boxes larger than their words saying their size for it (a
+// record's title, a business title, a look's inputs): 564,799 measured before, 565,218 after (+419), to 552.0.
+const BUDGET_KB = 552.0;
 if (statSync(OUT).size > BUDGET_KB * 1024) throw new Error(`the script bundle is ${Math.round(statSync(OUT).size / 1024)} KB, over its ${BUDGET_KB} KB budget`);
 // What a visitor downloads: the bundle gzipped, as servers send it. 76 at 0.9; the choices' details add
 // 2.3 and several files with their viewer 3.9, to 82.3; the inputs' details (web, phone, email and time
@@ -2102,7 +2106,9 @@ if (statSync(OUT).size > BUDGET_KB * 1024) throw new Error(`the script bundle is
 // under the owner's 200.
 // 0.37 (fold-037, hidden-choices merged in), listed with the raw budget above: 186.39 → 186.53 (+0.14: 190,866 →
 // 191,009 B), to 186.6: under the owner's 200.
-const GZIP_BUDGET_KB = 186.6;
+// 0.37 (p37-sixteen, 29 Nov), listed with the raw budget above: 186.53 → 186.67 (+0.14: 191,009 → 191,151 B), to
+// 186.7: under the owner's 200.
+const GZIP_BUDGET_KB = 186.7;
 const gzipped = gzipSync(code, { level: 9 }).length;
 if (gzipped > GZIP_BUDGET_KB * 1024) throw new Error(`the script bundle is ${Math.round(gzipped / 1024)} KB gzipped, over its ${GZIP_BUDGET_KB} KB budget`);
 if (Fieldia.VERSION !== version) throw new Error(`the script bundle says version ${Fieldia.VERSION}, the viewer is ${version}`);

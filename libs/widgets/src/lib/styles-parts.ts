@@ -20,7 +20,7 @@ export const PARTS_CSS = /* css */ `
 .fd-form[data-inputs~=border] :is(.fd-input, .fd-calendar-button) { --fd-border: var(--fd-inputs-border); --fd-border-strong: var(--fd-inputs-border); }
 .fd-form[data-inputs~=radius] :is(.fd-input, .fd-calendar-button) { --fd-control-radius: var(--fd-inputs-radius); }
 /* A record's title keeps its own big words. */
-.fd-form[data-inputs~=size] :where(.fd-input) { font-size: var(--fd-inputs-size); }
+.fd-form[data-inputs~=size] :where(.fd-input) { font-size: var(--fd-inputs-size); --fd-box-font-size: var(--fd-inputs-size); }
 /* The edge of the box being typed in and its glow (the underline skin draws its own line instead), the option and the day picked. */
 .fd-form[data-inputs~=accent] :is(.fd-input, .fd-combo, .fd-tags, .fd-date-pick) {
   --fd-accent: var(--fd-inputs-accent); --fd-accent-text: var(--fd-inputs-accent-text); --fd-focus: var(--fd-accent);

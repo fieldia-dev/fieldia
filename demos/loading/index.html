@@ -38,6 +38,8 @@
       .ld-picks { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; padding: 4px; margin: -4px; }
       .ld-pick { display: grid; gap: 4px; min-width: 0; max-width: 100%; font-size: 13px; font-weight: 600; }
       .ld-pick select { width: auto; max-width: 100%; font: inherit; font-weight: 400; min-height: 34px; padding: 4px 8px; border: 1px solid var(--ld-line); border-radius: 6px; background: var(--ld-surface); color: var(--ld-ink); }
+      /* On a touch phone 16px, as Fieldia's boxes are: iOS Safari zooms the page in on a box under 16px when it is tapped. */
+      @media (hover: none) and (pointer: coarse) { .ld-pick select { font-size: 16px; } }
       .ld-heard { margin: 0; color: var(--ld-muted); font-size: 13px; min-height: 1.4em; }
       .ld-heard strong { color: var(--ld-ink); font-weight: 600; }
       /* The list beside the record; one over the other on a phone. */
